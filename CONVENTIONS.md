@@ -34,7 +34,7 @@ Không thêm lệnh chat "cửa sau" cho người chơi thường. Lệnh thử 
 
 ## Database
 
-- `DBService.gI().getConnectionForGame()` (và các hàm `getConnectionFor...`) trả về **connection dùng chung**. **Không được** đóng connection này, chỉ đóng `PreparedStatement` và `ResultSet`.
+- `DBService.gI().getConnectionForGame()` (và các hàm `getConnectionFor...`) trả về **connection dùng chung** của cả server. Gọi `close()` trên nó không có tác dụng (proxy bỏ qua), nên dùng try-with-resources cũng không sao. Nhưng đừng đổi trạng thái của nó (`setAutoCommit`, transaction), vì luồng khác đang dùng chung. Luôn đóng `PreparedStatement` và `ResultSet`.
 - Cần connection riêng (giao dịch, truy vấn dài) thì dùng `DBService.gI().getConnection()`, tức là lấy từ pool Hikari, và đóng bằng try-with-resources.
 - Luôn dùng `PreparedStatement` với tham số `?`, không cộng chuỗi SQL.
 - Đổi schema thì sửa luôn `db/ngocrong.sql` trong cùng PR.
