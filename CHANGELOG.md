@@ -6,6 +6,10 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
 
 ## Chưa phát hành
 
+### Test
+
+- CI: client MariaDB trên runner Ubuntu 26.04 bắt buộc TLS mà container DB không có, nên import DB lỗi (`ERROR 2026`). Thêm `--skip-ssl`, nâng các action lên v5 (`fix/ci-mariadb-ssl`).
+
 ## 2026-12-24
 
 Source đầy đủ (game server, login server, DB) lần đầu chạy được trên máy local và được test tự động.

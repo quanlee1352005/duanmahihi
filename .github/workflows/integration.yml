@@ -22,29 +22,30 @@ jobs:
           --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=5s --health-timeout=5s --health-retries=30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 1
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
           cache: maven
 
+      # --skip-ssl: the runner's MariaDB client requires TLS by default, the service container has none
       - name: Import database
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq mariadb-client
-          mysql -h127.0.0.1 -uroot --default-character-set=utf8mb4 channro < db/ngocrong.sql
+          mysql -h127.0.0.1 -uroot --skip-ssl --default-character-set=utf8mb4 channro < db/ngocrong.sql
 
       - name: Build and run integration tests
         env:
-          MYSQL: mysql -h127.0.0.1 -uroot
+          MYSQL: mysql -h127.0.0.1 -uroot --skip-ssl
         run: bash tools/playtest/run-tests.sh
 
       - name: Upload test logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: test-run
           path: |
