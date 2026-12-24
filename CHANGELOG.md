@@ -5,6 +5,10 @@ Mọi thay đổi đáng chú ý của dự án được ghi ở đây, mới nh
 Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát hành**, đặt vào đúng nhóm. Khi phát hành lên `main`: đổi tên mục đó thành phiên bản kèm ngày.
 
 ## Chưa phát hành
+### Bảo mật
+
+- Mật khẩu được băm PBKDF2, mật khẩu cũ tự chuyển khi đăng nhập thành công.
+- Menu và form quản trị kiểm tra lại quyền admin.
 
 ### Test
 
