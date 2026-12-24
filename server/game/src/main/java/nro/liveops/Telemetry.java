@@ -144,6 +144,31 @@ public final class Telemetry {
         emit("ITEM_DROP_TRADE", s == null ? null : s.userId, s == null ? null : s.ipAddress, payload);
     }
 
+    /** GACHA_ROLL per spin batch: what was paid (tickets first, then currency) and what came out. */
+    public void onGacha(Player p, String pool, int rolls, int ticketsUsed, String currency, int paid, List<Item> rewards) {
+        if (!running || p == null) {
+            return;
+        }
+        JSONObject payload = new JSONObject()
+                .put("player_id", p.id).put("name", p.name).put("pool", pool).put("rolls", rolls)
+                .put("tickets_used", ticketsUsed).put("currency", currency).put("paid", paid)
+                .put("items", items(rewards));
+        Session s = p.getSession();
+        emit("GACHA_ROLL", s == null ? null : s.userId, null, payload);
+    }
+
+    /** ITEM_DROP_TRADE with action PICKUP (map drop into the bag) or DISCARD (item destroyed by the player). */
+    public void onItem(Player p, String action, Item item, int mapId) {
+        if (!running || p == null || item == null || item.template == null) {
+            return;
+        }
+        JSONObject payload = new JSONObject()
+                .put("action", action).put("player_id", p.id).put("name", p.name).put("map_id", mapId)
+                .put("items", items(List.of(item)));
+        Session s = p.getSession();
+        emit("ITEM_DROP_TRADE", s == null ? null : s.userId, null, payload);
+    }
+
     private static JSONArray items(List<Item> list) {
         JSONArray a = new JSONArray();
         if (list != null) {
