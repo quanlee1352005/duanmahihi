@@ -1,0 +1,72 @@
+# Changelog
+
+Mọi thay đổi đáng chú ý của dự án được ghi ở đây, mới nhất ở trên. Mỗi mục ghi nhánh hoặc commit để tra lại. Mã lỗi `Bxx` tra trong [docs/debug/BUGS.md](docs/debug/BUGS.md).
+
+Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát hành**, đặt vào đúng nhóm. Khi phát hành lên `main`: đổi tên mục đó thành phiên bản kèm ngày.
+
+## Chưa phát hành
+
+## 2026-12-24
+
+Source đầy đủ (game server, login server, DB) lần đầu chạy được trên máy local và được test tự động.
+
+### Bảo mật
+
+- **B01** `-91`: tài khoản thường dịch chuyển miễn phí tới mọi boss. Giờ server chỉ nhận lựa chọn từ danh sách boss mà chính nó vừa gửi; chat `boss` chỉ admin dùng được (`fix/exploits`).
+- **B02**: xóa lệnh chat `nnvquanct` mà người chơi nào cũng dùng được để nhảy nhiệm vụ (`fix/exploits`).
+- **B03** `-7`: bỏ qua tọa độ nằm ngoài map, không lưu tọa độ đó vào DB nữa. Chưa kiểm tra tốc độ di chuyển (`fix/exploits`).
+- **B04** `-30` sub 64: người chơi thường mở được menu ban hoặc phát đệ tử cho bất kỳ ai. Giờ chỉ admin dùng được (`fix/admin-menu-auth`).
+- **B20** `-76`: nhận thưởng thành tựu lặp lại được, ra hồng ngọc vô hạn. Giờ mỗi thành tựu chỉ nhận một lần (`fix/packet-validation`).
+
+### Sửa lỗi
+
+- **B05**: nhiệm vụ 3.1 "Đi khám phá vật thể lạ" chỉ tới map 39/40/41, không có đường vào. Giờ chỉ tới map 42/43/44, nơi có vật phẩm (`fix/quest-3-1-map`).
+- **B07, B08**: thêm cột `account.isUseMaBaoVe`, `account.ruby` và hàm `split_str`. Login server đọc lại trạng thái mã bảo vệ. DB cũ cần chạy `db/migrations/2026-12-24-account-columns-split-str.sql` (`data/db-missing-schema`).
+- **B09**: gói đăng ký `42` không còn ném `EOFException` khi client gửi thiếu trường. Đăng ký từ client vẫn chưa chạy được (`fix/exploits`, `7f504109`).
+- **B10**: bỏ popup "Máy chủ đang được YTB KhanhDTK phát triển…" khi đăng nhập. Bảng `alert` để trống thì không hiện popup (`fix/exploits`).
+- **B11-B18, B22**, các lỗi khi client gửi gói tin sai:
+  - kiểm tra `player` null với các gói gửi trước khi đăng nhập;
+  - kiểm tra index, độ dài mảng (`-81`, `-113`, `-76`);
+  - thêm các `break` bị thiếu;
+  - gói bị cắt ngắn được bỏ qua, không ghi thành lỗi server;
+  - `Session.login` không còn khóa việc đăng nhập lại;
+  - lệnh admin `baotri_<phút>` chạy được trở lại;
+  - `PlayerDAO` không còn NPE trong `finally`.
+
+  Fuzz 255 mã lệnh: số dòng lỗi server giảm từ 58 xuống 0 (`fix/packet-validation`).
+- **B21**: đổi thư mục `resources/KhanhDTK` thành `resources/khanhdtk` cho khớp code. Trên Linux, 12 đường dẫn trước đây không đọc được (`fix/linux-paths`).
+- `regisAccount` lấy connection riêng từ pool, không đóng connection dùng chung của server nữa (`7f504109`).
+
+### Build và cấu trúc
+
+- Sắp lại thư mục: `server/game`, `server/login`, `db/`, `client/`, `docs/`, `tools/` ([ADR 0001](https://github.com/ndtien142/duanmahihi-docs/blob/main/tracking/decisions/0001-cau-truc-va-build-maven.md)).
+- Build bằng `mvn package` ở thư mục gốc, ra `target/game-server.jar` và `target/login-server.jar`. Không commit jar nữa. Bỏ BOM ở `CombineServiceNew.java`, vì BOM làm source không build được.
+- `.gitignore` bỏ qua file build, log, file IDE, bản build client và các thư mục Unity.
+- Tạo nhánh `develop` làm nhánh tích hợp, mọi PR vào đây.
+
+### Test
+
+- `tools/playtest/PlayBot.java`: bot đăng nhập, tạo nhân vật, làm nhiệm vụ chính, tái hiện các lỗ hổng.
+- `tools/playtest/FuzzBot.java`: gửi mọi mã lệnh với dữ liệu sai, trước và sau khi đăng nhập.
+- `tools/playtest/run-tests.sh`: chạy toàn bộ test bằng một lệnh, thoát với mã 1 khi có lỗi.
+- `.github/workflows/integration.yml`: chạy `run-tests.sh` cho các PR, với MariaDB 10.11.
+- `tools/check_assets.py`: liệt kê icon DB dùng mà không có ảnh, ghi vào `docs/debug/missing-icons.md`.
+
+### Asset
+
+- Chép từ `main` sang các icon mà `develop` không có: x1 2.389, x2 2.423, x3 635, x4 1.290. Không ghi đè file nào đã có.
+- Chép `Client Assest/` từ `main` vào `client/assets/` (1.666 file).
+- Vẫn còn thiếu ở mỗi zoom khoảng 70 icon item và 579-861 icon part, xem `docs/debug/missing-icons.md` (`asset/restore-from-main`).
+
+### Tài liệu
+
+- README ở thư mục gốc và README cho từng thư mục, kèm `CONTRIBUTING.md`, `CONVENTIONS.md`, PR template.
+- `docs/debug/BUGS.md` (B01-B24) và `docs/debug/PLAYTEST.md`.
+
+### Còn tồn
+
+- **B23**: nhiều DAO đóng connection dùng chung (try-with-resources với `getConnectionFor...`).
+- **B06**: nhân vật mới bắt đầu ở nhiệm vụ 20.
+- **B09**: đăng ký từ client chưa chạy.
+- **B03**: chưa kiểm tra tốc độ di chuyển.
+- **B24**: còn thiếu asset.

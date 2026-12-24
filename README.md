@@ -14,6 +14,7 @@ Dự án gồm game server Java, login server Java, database MySQL/MariaDB và c
 | `docs/` | Danh sách lỗi, kết quả chạy thử, bảng item | [docs/README.md](docs/README.md) |
 | `pom.xml` | Build cả hai server bằng `mvn package` | |
 | `CONTRIBUTING.md`, `CONVENTIONS.md` | Quy trình nhánh/PR, quy ước code | |
+| `CHANGELOG.md` | Lịch sử thay đổi theo đợt | |
 
 ## Tính năng game server
 

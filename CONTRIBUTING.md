@@ -45,8 +45,9 @@ git push -u origin feat/ten-viec
    - Tự chạy login server và game server. Sửa gameplay thì vào game thử, hoặc chạy bot (`tools/playtest`).
 4. Cần ít nhất 1 người khác review trước khi merge.
 5. Merge bằng **Squash and merge**, để mỗi PR thành 1 commit trên `develop`. Muốn rollback thì dùng `git revert <commit>`.
-6. Merge xong thì xóa branch.
-7. Khi phát hành: mở PR từ `develop` vào `main`.
+6. Ghi một dòng vào `CHANGELOG.md`, mục **Chưa phát hành** (có thể ghi ngay trong PR).
+7. Không xóa branch sau khi merge, để còn tra lại lịch sử.
+8. Khi phát hành: mở PR từ `develop` vào `main`, đổi mục **Chưa phát hành** trong `CHANGELOG.md` thành phiên bản kèm ngày.
 
 ## 4. Commit message
 

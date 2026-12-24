@@ -28,4 +28,6 @@
 - [ ] `mvn package` pass
 - [ ] Không commit `target/`, jar, log, mật khẩu, token
 - [ ] Gói tin từ client đã kiểm tra `player` null, index, độ dài, quyền (xem CONVENTIONS.md)
+- [ ] `tools/playtest/run-tests.sh` pass
+- [ ] Đã thêm dòng vào `CHANGELOG.md` (mục Chưa phát hành)
 - [ ] Đã tự chạy thử
