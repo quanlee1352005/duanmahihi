@@ -349,6 +349,7 @@ public class Session {
 
             player.setSession(this);
             Client.gI().put(player);
+            nro.liveops.Telemetry.gI().onLogin(player, this);
             controller.sendInfo(this);
             Service.getInstance().player(player);
             Service.getInstance().Send_Caitrang(player);

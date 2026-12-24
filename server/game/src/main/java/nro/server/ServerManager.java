@@ -99,6 +99,7 @@ public class ServerManager {
             autoTask();
 
             new Thread(AutoMaintenance.gI(), "Thread Bảo Trì Định Kỳ").start();
+            nro.liveops.LiveOps.start();
 
             activeServerSocket();
         } catch (Exception e) {
@@ -291,6 +292,7 @@ public class ServerManager {
         } catch (Exception e) {
             Log.error(ServerManager.class, e);
         }
+        nro.liveops.LiveOps.stop();
         Client.gI().close();
         Log.success("SUCCESSFULLY MAINTENANCE!...................................");
         ///AUTO RUN
