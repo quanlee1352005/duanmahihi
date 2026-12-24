@@ -82,8 +82,8 @@ public class User {
                 // this.ruby = rs.getInt("ruby");
                 // this.mocNap = rs.getInt("count_card");
                 this.server = rs.getInt("server_login");
-                // this.isUseMaBaoVe = rs.getInt("isUseMaBaoVe");
-                // this.MaBaoVe = rs.getInt("MaBaoVe");
+                this.isUseMaBaoVe = rs.getInt("isUseMaBaoVe");
+                this.MaBaoVe = rs.getInt("MaBaoVe");
                 this.tongnap = rs.getInt("account.tongnap");
                 this.vndBar = rs.getInt("account.vnd");
                 boolean ban = rs.getBoolean("ban");

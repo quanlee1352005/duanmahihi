@@ -80,7 +80,9 @@ CREATE TABLE `account` (
   `luotquay` int(11) NOT NULL DEFAULT 0,
   `toptrungthu` int(11) DEFAULT 0,
   `TopBossHalloween` int(11) NOT NULL DEFAULT 0,
-  `TopQuaHalloween` int(11) NOT NULL DEFAULT 0
+  `TopQuaHalloween` int(11) NOT NULL DEFAULT 0,
+  `isUseMaBaoVe` int(11) NOT NULL DEFAULT 0,
+  `ruby` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 --
@@ -41856,6 +41858,12 @@ ALTER TABLE `gift_code_histories`
 ALTER TABLE `shop`
   ADD CONSTRAINT `shop_ibfk_1` FOREIGN KEY (`npc_id`) REFERENCES `npc_template` (`id`);
 COMMIT;
+
+-- split_str(x, delim, pos): pos-th field of x; used by TopManager.loadTopNvu on player.data_task
+DELIMITER $$
+CREATE FUNCTION `split_str`(`x` TEXT, `delim` VARCHAR(12), `pos` INT) RETURNS varchar(255) CHARSET utf8mb4 DETERMINISTIC
+RETURN REPLACE(SUBSTRING(SUBSTRING_INDEX(x, delim, pos), CHAR_LENGTH(SUBSTRING_INDEX(x, delim, pos - 1)) + 1), delim, '')$$
+DELIMITER ;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
