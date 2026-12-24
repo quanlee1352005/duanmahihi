@@ -23,7 +23,6 @@ mysql -uroot --default-character-set=utf8mb4 channro < db/ngocrong.sql
 
 ## Đã biết còn thiếu
 
-- Bảng `account` thiếu cột `isUseMaBaoVe` và `ruby` mà code dùng tới.
-- Chưa có hàm `split_str`, nên top nhiệm vụ chưa chạy.
+- Đã bổ sung (2026-12-24): cột `account.isUseMaBaoVe`, `account.ruby` và hàm `split_str`. DB import trước ngày này thì chạy `db/migrations/2026-12-24-account-columns-split-str.sql`.
 
 Chi tiết ở `docs/debug/BUGS.md` (B07, B08).
