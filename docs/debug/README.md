@@ -26,7 +26,7 @@ Có lỗi thì script thoát với mã 1. Log của từng bước nằm ở `ta
 
 Có thể chỉnh qua biến môi trường: `JAVA`, `MVN`, `MYSQL` (mặc định `mysql -uroot`), `DB`, `SKIP_BUILD=1`, `QUEST_MINUTES`.
 
-Trên GitHub, `.github/workflows/integration.yml` chạy script này cho mọi PR vào `develop`/`main`, với MariaDB 10.11 dựng sẵn.
+`.github/workflows/integration.yml` chạy được script này trên GitHub, với MariaDB 10.11 dựng sẵn. Hiện workflow chỉ chạy khi bấm tay (Actions → integration → Run workflow).
 
 Icon DB cần mà chưa có ảnh: chạy `python tools/check_assets.py`. Kết quả ghi vào `docs/debug/missing-icons.md`.
 

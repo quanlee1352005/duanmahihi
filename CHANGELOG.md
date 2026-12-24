@@ -9,6 +9,7 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
 ### Test
 
 - CI: client MariaDB trên runner Ubuntu 26.04 bắt buộc TLS mà container DB không có, nên import DB lỗi (`ERROR 2026`). Thêm `--skip-ssl`, nâng các action lên v5 (`fix/ci-mariadb-ssl`).
+- CI tạm chỉ chạy tay (`workflow_dispatch`); test chạy ở local bằng `tools/playtest/run-tests.sh` (`chore/ci-manual`).
 
 ## 2026-12-24
 

@@ -1,10 +1,8 @@
 name: integration
 
+# Manual only for now: the team tests locally with tools/playtest/run-tests.sh.
+# To run on every PR again, add back:  pull_request: { branches: [develop, main] }
 on:
-  pull_request:
-    branches: [develop, main]
-  push:
-    branches: [develop]
   workflow_dispatch:
 
 jobs:
