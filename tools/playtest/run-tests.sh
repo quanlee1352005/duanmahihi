@@ -20,6 +20,7 @@ MYSQL="${MYSQL:-mysql -uroot}"
 DB="${DB:-channro}"
 QUEST_MINUTES="${QUEST_MINUTES:-5}"
 out="$root/target/test-run"
+rm -rf "$out" # no stale logs/reports from an earlier run
 mkdir -p "$out"
 user=playtest01 pass=123456 char=botdau01
 fails=0 warns=0
