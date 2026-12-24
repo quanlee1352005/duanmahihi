@@ -8,6 +8,8 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
 
 ### Test
 
+- `run-tests.sh` thêm bước kiểm tra tiến độ nhiệm vụ được lưu vào DB khi thoát, và chế độ `DEEP=1`: crawl mọi map và menu NPC (nhân vật thường + admin), các ca đăng nhập lỗi, nhiều bot chơi cùng lúc. Lỗi server được gắn với hành động bot gây ra (`attribute_errors.py`) (`test/deep-local`).
+
 - CI: client MariaDB trên runner Ubuntu 26.04 bắt buộc TLS mà container DB không có, nên import DB lỗi (`ERROR 2026`). Thêm `--skip-ssl`, nâng các action lên v5 (`fix/ci-mariadb-ssl`).
 - CI tạm chỉ chạy tay (`workflow_dispatch`); test chạy ở local bằng `tools/playtest/run-tests.sh` (`chore/ci-manual`).
 

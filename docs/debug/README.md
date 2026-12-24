@@ -22,6 +22,12 @@ Script làm theo thứ tự:
 6. Kiểm tra admin vẫn dịch chuyển tới boss được.
 7. Chạy fuzz, rồi đếm số dòng `ERROR` mới trong `server/game/log/error.log`.
 
+`DEEP=1 tools/playtest/run-tests.sh` chạy thêm các bước sau, tốn khoảng 45 phút:
+- **Crawl**: nhân vật thường đi mọi map tới được bằng waypoint; `admin1` dịch chuyển (`m<id>`) qua cả 163 map. Ở mỗi map bot mở từng NPC, chọn từng lựa chọn sâu 2 tầng, đánh một con quái. Mỗi lỗi mới trong `error.log` được gắn với hành động ngay trước nó (`tools/playtest/attribute_errors.py`), xem `target/test-run/crawl-errors.txt`.
+- **Đăng nhập**: sai mật khẩu, tài khoản không tồn tại, tài khoản bị khóa, cùng một tài khoản đăng nhập hai lần.
+- **Nhiều người chơi**: `LOAD_BOTS` bot (mặc định 5, vì `server.maxperip=5`) chơi cùng lúc trong 3 phút.
+- **Lưu dữ liệu**: sau khi bot thoát, nhiệm vụ trong DB phải khớp với tiến độ bot đạt được. Bước này chạy cả khi không bật `DEEP`.
+
 Có lỗi thì script thoát với mã 1. Log của từng bước nằm ở `target/test-run/`.
 
 Có thể chỉnh qua biến môi trường: `JAVA`, `MVN`, `MYSQL` (mặc định `mysql -uroot`), `DB`, `SKIP_BUILD=1`, `QUEST_MINUTES`.
