@@ -1,21 +1,30 @@
 # duanmahihi
 
-Server game Java (game server + login server), dữ liệu MySQL/MariaDB và client Unity.
+Dự án gồm game server Java, login server Java, database MySQL/MariaDB và client Unity.
 
-## Cấu trúc
+## Có gì
 
-```
-client/              Client Unity. Source sẽ ở đây; bản build không commit (xem client/README.md)
-server/
-  game/              Game server: src/, pom.xml, resources/, Eff/, mob/, run.bat
-  login/             Login server: src/, pom.xml, server.ini, run.bat
-db/ngocrong.sql      Dump database (schema + dữ liệu)
-docs/
-  data/              Bảng dữ liệu tham khảo (item-template.xlsx)
-  debug/             Báo cáo lỗi và kết quả chạy thử
-tools/playtest/      Bot chơi thử và bot fuzz gói tin
-pom.xml              Build cả hai server một lần
-```
+| Thư mục | Nội dung | Chi tiết |
+|---|---|---|
+| `server/game/` | Game server (cổng 14445): source Java, cấu hình, dữ liệu map, ảnh, hiệu ứng gửi cho client | [server/game/README.md](server/game/README.md) |
+| `server/login/` | Login server (cổng 3105): xác thực tài khoản cho game server | [server/login/README.md](server/login/README.md) |
+| `db/` | `ngocrong.sql`: schema và dữ liệu, 55 bảng (item, map, NPC, nhiệm vụ, shop, tài khoản) | [db/README.md](db/README.md) |
+| `client/` | Chỗ dành cho source Unity. Bản build `.rar` không commit | [client/README.md](client/README.md) |
+| `tools/playtest/` | Bot chơi thử nhiệm vụ, bot fuzz gói tin | [tools/playtest/README.md](tools/playtest/README.md) |
+| `docs/` | Danh sách lỗi, kết quả chạy thử, bảng item | [docs/README.md](docs/README.md) |
+| `pom.xml` | Build cả hai server bằng `mvn package` | |
+| `CONTRIBUTING.md`, `CONVENTIONS.md` | Quy trình nhánh/PR, quy ước code | |
+
+## Tính năng game server
+
+Bảng dưới lấy từ kết quả đọc code và chạy bot ngày 24/12/2026. Danh sách đầy đủ và các lỗi ở [docs/debug/BUGS.md](docs/debug/BUGS.md).
+
+| Trạng thái | Tính năng |
+|---|---|
+| Chạy được (đã thử bằng bot) | Đăng nhập, tạo nhân vật, nhiệm vụ 0 → 4, đi map, đánh quái, nhặt đồ, rương đồ, đậu thần, cộng tiềm năng |
+| Có đủ code (chưa thử) | Skill, ép/nâng cấp đồ (khoảng 25 loại), khoảng 47 NPC, khoảng 25 boss, clan, đệ tử, giao dịch, ký gửi, giftcode, phó bản (Doanh trại, Bản đồ kho báu, Khí gas, Con đường rắn độc), Ngọc rồng sao đen, Mabu war, Đại hội võ thuật, Võ đài sinh tử, thành tựu, rada/thẻ |
+| Làm dở hoặc đang tắt | HTTP API admin (cổng 8181), sự kiện theo framework, phần lớn bảng top, tài xỉu, vòng quay vàng, Siêu hạng, Potaufeu, đổi mảnh kích hoạt, một số boss sự kiện, đăng ký tài khoản từ client |
+| Không có trong game server | Nạp tiền: số dư lấy từ login server, game server chỉ có phần tiêu tiền |
 
 ## Cần cài
 
