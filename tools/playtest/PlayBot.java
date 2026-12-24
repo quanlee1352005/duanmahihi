@@ -48,6 +48,7 @@ public class PlayBot {
     String lastMenu = "", lastNotice = "";
     boolean wantCreateChar, inGame, dead;
     int hits, kills, drops, picks, deaths;
+    long ruby = -1;
     final Map<Integer, Integer> recv = new TreeMap<>();
     final List<String> findings = new ArrayList<>();
     final Map<String, Integer> doneSteps = new LinkedHashMap<>();
@@ -127,6 +128,7 @@ public class PlayBot {
         DataInputStream d = m.in();
         recv.merge(m.cmd, 1, Integer::sum);
         switch (m.cmd) {
+            case 6 -> { d.readLong(); d.readInt(); ruby = d.readInt(); }
             case -17 -> { dead = true; deaths++; log("ME_DIE at map " + mapId + " " + x + "," + y); }
             case -16 -> { dead = false; log("ME_LIVE"); }
             case 2 -> wantCreateChar = true;
@@ -485,6 +487,37 @@ public class PlayBot {
         } else {
             log("nnvquanct: nhiệm vụ không đổi");
         }
+        // B04: -30 sub 64 opens the admin "ban player" confirm menu (target = self, menu BAN = 500)
+        int selfId = Integer.getInteger("bot.playerId", -1);
+        if (selfId < 0) {
+            log("B04: bỏ qua, thiếu -Dbot.playerId");
+        } else {
+            lastMenu = "";
+            send(-30, o -> { o.writeByte(64); o.writeInt(selfId); o.writeShort(500); });
+            pump(1200);
+            if (lastMenu.toLowerCase().contains("ban")) {
+                finding("EXPLOIT -30 64: tài khoản thường mở được menu ban người chơi: '" + lastMenu.replace('\n', ' ') + "'");
+            } else {
+                log("B04: -30 64 không mở menu ban");
+            }
+        }
+        // B20: claiming the same finished achievement twice must not pay twice
+        int claimed = 0;
+        for (int id = 0; id < 16; id++) {
+            int aid = id;
+            long r0 = ruby;
+            send(-76, o -> o.writeByte(aid));
+            pump(500);
+            long r1 = ruby;
+            send(-76, o -> o.writeByte(aid));
+            pump(500);
+            if (r1 > r0) claimed++;
+            if (r1 > r0 && ruby > r1) {
+                finding("EXPLOIT -76: nhận thưởng thành tựu " + aid + " hai lần, hồng ngọc " + r0 + " -> " + r1 + " -> " + ruby);
+                break;
+            }
+        }
+        log("B20: số thành tựu nhận được lần đầu = " + claimed + (claimed == 0 ? " (không có thành tựu xong, chưa kiểm được)" : ""));
         // B03: bad coordinates; the next login shows whether the server kept them
         if (x < 0 || y < 0 || x > 5000 || y > 5000) {
             finding("EXPLOIT -7: server giữ tọa độ ngoài map từ lần trước: " + x + "," + y);
