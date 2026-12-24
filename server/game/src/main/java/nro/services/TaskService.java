@@ -1410,11 +1410,13 @@ public class TaskService {
                             ? 8
                             : 15);
         } else if (id == ConstTask.MAP_VACH_NUI) {
+            // 42-44: the reachable Vách núi maps where Map.initItem puts the quest item 78;
+            // 39-41 are the intro maps, no waypoint leads back to them
             return player.gender == ConstPlayer.TRAI_DAT
-                    ? 39
+                    ? 42
                     : (player.gender == ConstPlayer.NAMEC
-                            ? 40
-                            : 41);
+                            ? 43
+                            : 44);
         } else if (id == ConstTask.MAP_200) {
             return player.gender == ConstPlayer.TRAI_DAT
                     ? 2
