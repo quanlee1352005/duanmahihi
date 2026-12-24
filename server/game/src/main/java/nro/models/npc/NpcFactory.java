@@ -1091,11 +1091,14 @@ public class NpcFactory {
                                 } else if (this.mapId == 153) {
                                     Clan clan = pl.clan;
                                     ClanMember cm = pl.clanMember;
-                                    if (cm.role == Clan.LEADER) {
+                                    if (clan == null || cm == null) {
+                                        this.createOtherMenu(pl, ConstNpc.BASE_MENU,
+                                                "Bạn chưa có bang hội", "Về\nĐảoKame");
+                                    } else if (cm.role == Clan.LEADER) {
                                         this.createOtherMenu(pl, ConstNpc.BASE_MENU,
                                                 "Cần 1000 capsule bang [đang có " + clan.clanPoint
                                                         + " capsule bang] để nâng cấp bang hội lên cấp "
-                                                        + (clan.level++) + "\n"
+                                                        + (clan.level + 1) + "\n"
                                                         + "+1 tối đa số lượng thành viên",
                                                 "Về\nĐảoKame", "Góp " + cm.memberPoint + " capsule", "Nâng cấp",
                                                 "Từ chối");
@@ -1130,6 +1133,9 @@ public class NpcFactory {
                                     }
                                     Clan clan = player.clan;
                                     ClanMember cm = player.clanMember;
+                                    if (clan == null || cm == null) {
+                                        return;
+                                    }
                                     if (select == 1) {
                                         player.clan.clanPoint += cm.memberPoint;
                                         cm.clanPoint += cm.memberPoint;

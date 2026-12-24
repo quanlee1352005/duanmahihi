@@ -6,6 +6,10 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
 
 ## Chưa phát hành
 
+### Sửa lỗi
+
+- NPC map 153 "Map Bang Hội": mở NPC khi không có bang thì NPE. Trưởng bang mỗi lần mở menu là bang tự lên 1 cấp, vì chuỗi hiển thị dùng `clan.level++`. Crawl tìm ra lỗi này (`fix/clan-npc-menu`).
+
 ### Test
 
 - `run-tests.sh` thêm bước kiểm tra tiến độ nhiệm vụ được lưu vào DB khi thoát, và chế độ `DEEP=1`: crawl mọi map và menu NPC (nhân vật thường + admin), các ca đăng nhập lỗi, nhiều bot chơi cùng lúc. Lỗi server được gắn với hành động bot gây ra (`attribute_errors.py`) (`test/deep-local`).
