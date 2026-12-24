@@ -550,7 +550,10 @@ public class PlayBot {
         while (System.currentTimeMillis() < end) {
             Integer next = null;
             int best = Integer.MAX_VALUE;
-            for (int m : new TreeSet<>(graph.keySet())) {
+            String only = System.getProperty("bot.maps", "");
+            Set<Integer> mapSet = new TreeSet<>(graph.keySet());
+            if (!only.isBlank()) { mapSet.clear(); for (String x : only.split(",")) mapSet.add(Integer.parseInt(x.trim())); }
+            for (int m : mapSet) {
                 if (done.contains(m)) continue;
                 if (teleport) { next = m; break; }
                 List<Integer> p = bfs(mapId, m);
