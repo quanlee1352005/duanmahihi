@@ -40,7 +40,7 @@ bot() { # bot <minutes> <log> [extra java args...]
 reset_char() { # fresh quest state, full HP/MP, intro map, achievement 0 finished but not claimed
   sql "UPDATE player SET data_task='[0,0,0]', data_location='[100,384,39]',
        data_point='[0,100,100,0,0,1000,200,0,2000,1000,10,2000,200]',
-       achivements=REPLACE(achivements, '\"finish\":0,\"id\":0}', '\"finish\":1,\"id\":0}')
+       achivements=REGEXP_REPLACE(achivements, '\\{[^}]*\"id\":0\\}', '{\"receive\":0,\"count\":0,\"finish\":1,\"id\":0}')
        WHERE name='$char'"
 }
 cleanup() {
