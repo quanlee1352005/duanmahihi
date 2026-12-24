@@ -1,0 +1,64 @@
+10:48:31 TASK Nhiệm vụ tìm thức ăn [2] sub 0: Thu thập 10 đùi gà 4/10
+10:48:31 MAP 21 'Nhà Gôhan' pos 300,336 mobs=0 npcs=[4@348,336 3@84,336 0@228,336] items=0
+10:48:31 NOTICE: Hôm nay bạn sẽ nhận được từ 1 đến 2 viên ngọc khi tiêu diệt 1 con quái
+10:48:31 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:48:31 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:48:34 STEP 'Thu thập 10 đùi gà' npc=-1 map=1 (at map 21 300,336)
+10:48:34 MAP 0 'Làng Aru' pos 332,432 mobs=4 npcs=[7@228,432 6@492,432] items=0
+10:48:34 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:48:36 ARRIVED map 0 via 'Làng Aru'
+10:48:38 MAP 1 'Đồi hoa cúc' pos 60,384 mobs=4 npcs=[6@468,312] items=0
+10:48:38 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:48:40 ARRIVED map 1 via 'Đồi hoa cúc'
+10:48:40 FIGHT map 1 alive mobs 4/4 hits=0 kills=0 drops=0 picks=0 deaths=0
+10:48:41 ME_DIE at map 1 348,384
+10:48:42 Revive: send -15 (về nhà)
+10:48:42 ME_LIVE
+10:48:42 MAP 21 'Nhà Gôhan' pos 356,5 mobs=0 npcs=[4@348,336 3@84,336 0@228,336] items=0
+10:48:42 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:48:46 STEP 'Thu thập 10 đùi gà' npc=-1 map=1 (at map 21 356,5)
+10:48:47 MAP 0 'Làng Aru' pos 332,432 mobs=4 npcs=[7@228,432 6@492,432] items=0
+10:48:47 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:48:48 ARRIVED map 0 via 'Làng Aru'
+10:48:51 MAP 1 'Đồi hoa cúc' pos 60,384 mobs=4 npcs=[6@468,312] items=0
+10:48:51 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:48:52 ARRIVED map 1 via 'Đồi hoa cúc'
+10:48:52 FIGHT map 1 alive mobs 4/4 hits=2 kills=0 drops=0 picks=0 deaths=1
+10:48:53 ME_DIE at map 1 348,384
+10:48:54 Revive: send -15 (về nhà)
+10:48:54 ME_LIVE
+10:48:54 MAP 21 'Nhà Gôhan' pos 578,5 mobs=0 npcs=[4@348,336 3@84,336 0@228,336] items=0
+10:48:54 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:48:58 STEP 'Thu thập 10 đùi gà' npc=-1 map=1 (at map 21 578,5)
+10:48:58 MAP 0 'Làng Aru' pos 332,432 mobs=4 npcs=[7@228,432 6@492,432] items=0
+10:48:58 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:49 ARRIVED map 0 via 'Làng Aru'
+10:49:02 MAP 1 'Đồi hoa cúc' pos 60,384 mobs=4 npcs=[6@468,312] items=0
+10:49:02 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:49:04 ARRIVED map 1 via 'Đồi hoa cúc'
+10:49:04 FIGHT map 1 alive mobs 4/4 hits=3 kills=0 drops=0 picks=0 deaths=2
+10:49:05 ME_DIE at map 1 348,384
+10:49:06 Revive: send -15 (về nhà)
+10:49:06 ME_LIVE
+10:49:06 MAP 21 'Nhà Gôhan' pos 439,5 mobs=0 npcs=[4@348,336 3@84,336 0@228,336] items=0
+10:49:06 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:49:10 STEP 'Thu thập 10 đùi gà' npc=-1 map=1 (at map 21 439,5)
+10:49:10 MAP 0 'Làng Aru' pos 332,432 mobs=4 npcs=[7@228,432 6@492,432] items=0
+10:49:10 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:49:12 ARRIVED map 0 via 'Làng Aru'
+10:49:14 MAP 1 'Đồi hoa cúc' pos 60,384 mobs=4 npcs=[6@468,312] items=0
+10:49:14 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:49:16 ARRIVED map 1 via 'Đồi hoa cúc'
+10:49:16 FIGHT map 1 alive mobs 4/4 hits=5 kills=0 drops=0 picks=0 deaths=3
+10:49:17 ME_DIE at map 1 348,384
+10:49:18 Revive: send -15 (về nhà)
+10:49:18 ME_LIVE
+10:49:18 MAP 21 'Nhà Gôhan' pos 520,5 mobs=0 npcs=[4@348,336 3@84,336 0@228,336] items=0
+10:49:18 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:49:22 FINDING: Kẹt ở nhiệm vụ 2.0 Thu thập 10 đùi gà (map 21), thông báo cuối: 'Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà', menu cuối: ''
+10:49:22 SUMMARY task=2 'Nhiệm vụ tìm thức ăn [2]' sub=0 'Thu thập 10 đùi gà' count=4
+10:49:22 STEPS DONE {}
+10:49:22 STATS hits=6 kills=0 drops=0 picks=0 deaths=4
+10:49:22 RECV cmd counts {-128=12, -119=1, -107=1, -103=24, -99=8, -94=1, -93=1, -90=18, -82=1, -77=1, -74=1, -69=1, -68=3, -65=4, -64=14, -53=1, -42=2, -36=1, -31=1, -30=78, -29=1, -28=1, -27=1, -25=15, -24=13, -22=13, -17=4, -16=4, -11=4, -9=6, -7=94, -5=24, -3=6, 31=37, 40=1, 50=1, 54=6, 112=1}
+10:49:22 FINDINGS 1
+10:49:22  - Kẹt ở nhiệm vụ 2.0 Thu thập 10 đùi gà (map 21), thông báo cuối: 'Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà', menu cuối: ''

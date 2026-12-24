@@ -1,0 +1,47 @@
+11:18:55 TASK Nhiệm vụ Mộc Nhân lần 1 [5] sub 0: Đánh ngã 50 mộc nhân 1/50
+11:18:55 MAP 0 'Làng Aru' pos 780,432 mobs=4 npcs=[7@228,432 6@492,432] items=0
+11:18:55 NOTICE: Hôm nay bạn sẽ nhận được từ 1 đến 2 viên ngọc khi tiêu diệt 1 con quái
+11:18:55 NOTICE: Nhiệm vụ hiện tại của bạn là Đánh ngã 50 mộc nhân
+11:18:55 NOTICE: Nhiệm vụ hiện tại của bạn là Đánh ngã 50 mộc nhân
+11:18:58 STEP 'Đánh ngã 50 mộc nhân' npc=-1 map=-1 (at map 0 780,432)
+11:18:58 FIGHT map 0 alive mobs 4/4 hits=0 kills=0 drops=0 picks=0 deaths=0 peas=0
+11:19:02 TASK count 2/50
+11:19:02 NOTICE: Bạn đánh được 2/50 mộc nhân
+11:19:04 STEP 'Đánh ngã 50 mộc nhân' npc=-1 map=-1 (at map 0 780,432)
+11:19:04 FIGHT map 0 alive mobs 3/4 hits=5 kills=1 drops=0 picks=0 deaths=0 peas=1
+11:19:08 TASK count 3/50
+11:19:08 NOTICE: Bạn đánh được 3/50 mộc nhân
+11:19:10 STEP 'Đánh ngã 50 mộc nhân' npc=-1 map=-1 (at map 0 900,432)
+11:19:10 FIGHT map 0 alive mobs 3/4 hits=12 kills=2 drops=0 picks=0 deaths=0 peas=2
+11:19:15 TASK count 4/50
+11:19:15 NOTICE: Bạn đánh được 4/50 mộc nhân
+11:19:17 STEP 'Đánh ngã 50 mộc nhân' npc=-1 map=-1 (at map 0 900,432)
+11:19:17 FIGHT map 0 alive mobs 3/4 hits=21 kills=3 drops=0 picks=0 deaths=0 peas=3
+11:19:22 TASK count 5/50
+11:19:22 NOTICE: Bạn đánh được 5/50 mộc nhân
+11:19:24 STEP 'Đánh ngã 50 mộc nhân' npc=-1 map=-1 (at map 0 900,432)
+11:19:24 FIGHT map 0 alive mobs 3/4 hits=30 kills=4 drops=0 picks=0 deaths=0 peas=4
+11:19:29 TASK count 6/50
+11:19:29 NOTICE: Bạn đánh được 6/50 mộc nhân
+11:19:31 STEP 'Đánh ngã 50 mộc nhân' npc=-1 map=-1 (at map 0 900,432)
+11:19:31 FIGHT map 0 alive mobs 3/4 hits=39 kills=5 drops=0 picks=0 deaths=0 peas=5
+11:19:36 TASK count 7/50
+11:19:36 NOTICE: Bạn đánh được 7/50 mộc nhân
+11:19:38 STEP 'Đánh ngã 50 mộc nhân' npc=-1 map=-1 (at map 0 900,432)
+11:19:38 FIGHT map 0 alive mobs 3/4 hits=48 kills=6 drops=0 picks=0 deaths=0 peas=6
+11:19:44 TASK count 8/50
+11:19:44 NOTICE: Bạn đánh được 8/50 mộc nhân
+11:19:46 STEP 'Đánh ngã 50 mộc nhân' npc=-1 map=-1 (at map 0 780,432)
+11:19:46 FIGHT map 0 alive mobs 3/4 hits=57 kills=7 drops=0 picks=0 deaths=0 peas=7
+11:19:51 TASK count 9/50
+11:19:51 NOTICE: Bạn đánh được 9/50 mộc nhân
+11:19:53 STEP 'Đánh ngã 50 mộc nhân' npc=-1 map=-1 (at map 0 780,432)
+11:19:53 FIGHT map 0 alive mobs 3/4 hits=66 kills=8 drops=0 picks=0 deaths=0 peas=8
+11:19:58 TASK count 10/50
+11:19:58 NOTICE: Bạn đánh được 10/50 mộc nhân
+11:20 Hết thời gian chơi 1 phút
+11:20 SUMMARY task=5 'Nhiệm vụ Mộc Nhân lần 1 [5]' sub=0 'Đánh ngã 50 mộc nhân' count=10
+11:20 STEPS DONE {}
+11:20 STATS hits=75 kills=9 drops=0 picks=0 deaths=0 peas=9
+11:20 RECV cmd counts {-119=1, -107=1, -94=1, -93=1, -90=2, -82=1, -77=1, -74=1, -69=1, -68=19, -64=2, -53=1, -42=3, -36=2, -31=1, -30=105, -29=1, -28=1, -27=1, -25=12, -24=1, -22=1, -13=8, -12=9, -9=75, -7=4, -3=84, 31=1, 40=1, 43=9, 50=1, 54=84, 112=1}
+11:20 FINDINGS 0

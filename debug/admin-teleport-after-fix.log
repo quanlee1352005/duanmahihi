@@ -1,0 +1,25 @@
+11:20:16 TASK Chạm trán người ngoài hành tinh [31] sub 0: Tìm nhẫn thời không từ Black Goku 0/-1
+11:20:16 MAP 0 'Làng Aru' pos 753,432 mobs=4 npcs=[7@228,432 6@492,432] items=0
+11:20:16 NOTICE: Hôm nay bạn sẽ nhận được từ 1 đến 2 viên ngọc khi tiêu diệt 1 con quái
+11:20:16 NOTICE: Nhiệm vụ hiện tại của bạn là Tìm nhẫn thời không từ Black Goku
+11:20:16 NOTICE: Nhiệm vụ hiện tại của bạn là Tìm nhẫn thời không từ Black Goku
+11:20:21 NOTICE: Boss này chưa xuất hiện hoặc đang chết
+11:20:23 NOTICE: Boss này chưa xuất hiện hoặc đang chết
+11:20:25 NOTICE: Boss này chưa xuất hiện hoặc đang chết
+11:20:27 NOTICE: Boss này chưa xuất hiện hoặc đang chết
+11:20:29 NOTICE: Boss này chưa xuất hiện hoặc đang chết
+11:20:31 NOTICE: Boss này chưa xuất hiện hoặc đang chết
+11:20:33 NOTICE: Boss này chưa xuất hiện hoặc đang chết
+11:20:35 NOTICE: Boss này chưa xuất hiện hoặc đang chết
+11:20:37 NOTICE: Boss này chưa xuất hiện hoặc đang chết
+11:20:39 NOTICE: Boss này chưa xuất hiện hoặc đang chết
+11:20:41 NOTICE: Boss này chưa xuất hiện hoặc đang chết
+11:20:43 NOTICE: Boss này chưa xuất hiện hoặc đang chết
+11:20:45 MAP 70 'Núi Appule' pos 267,5 mobs=12 npcs=[] items=0
+11:20:45 NOTICE: Nhiệm vụ hiện tại của bạn là Tìm nhẫn thời không từ Black Goku
+11:20:46 ADMIN boss teleport OK: map 0 -> 70 'Núi Appule'
+11:20:46 SUMMARY task=31 'Chạm trán người ngoài hành tinh [31]' sub=0 'Tìm nhẫn thời không từ Black Goku' count=0
+11:20:46 STEPS DONE {}
+11:20:46 STATS hits=18 kills=0 drops=0 picks=0 deaths=0 peas=0
+11:20:46 RECV cmd counts {-128=1, -119=1, -107=1, -103=8, -94=1, -93=1, -91=13, -90=3, -82=1, -77=1, -74=1, -69=1, -68=2, -64=3, -53=1, -42=2, -36=1, -31=1, -30=22, -29=1, -28=1, -27=1, -25=16, -24=2, -22=2, -9=18, -5=8, 6=12, 31=8, 40=1, 50=1, 112=1}
+11:20:46 FINDINGS 0

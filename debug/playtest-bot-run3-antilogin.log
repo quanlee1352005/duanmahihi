@@ -1,0 +1,8 @@
+10:47:22 POPUP: Vui lòng chờ 2 giây để đăng nhập lại.
+10:47:29 FINDING: Không vào được game sau login/tạo nhân vật. Thông báo cuối: Vui lòng chờ 2 giây để đăng nhập lại.
+10:47:29 SUMMARY task=-1 '' sub=0 '?' count=0
+10:47:29 STEPS DONE {}
+10:47:29 STATS hits=0 kills=0 drops=0 picks=0 deaths=0
+10:47:29 RECV cmd counts {-74=1, -29=1, -27=1, -26=1}
+10:47:29 FINDINGS 1
+10:47:29  - Không vào được game sau login/tạo nhân vật. Thông báo cuối: Vui lòng chờ 2 giây để đăng nhập lại.

@@ -1,0 +1,73 @@
+10:39:23 TASK Nhiệm vụ đầu tiên [0] sub 0: Di chuyển tới mũi tên chỉ dẫn 0/1
+10:39:23 MAP 39 'Vách núi Aru' pos 100,384 mobs=0 npcs=[] items=0
+10:39:23 NOTICE: Nhiệm vụ của bạn là Hãy di chuyển nhân vật
+10:39:23 NOTICE: Nhiệm vụ hiện tại của bạn là Di chuyển tới mũi tên chỉ dẫn
+10:39:23 NOTICE: Nhiệm vụ hiện tại của bạn là Di chuyển tới mũi tên chỉ dẫn
+10:39:26 STEP 'Di chuyển tới mũi tên chỉ dẫn' npc=-1 map=-1 (at map 39 100,384)
+10:39:27 TASK next sub -> Hãy đi đến nhà ông ông Gôhan ở bên phải
+10:39:30 STEP 'Hãy đi đến nhà ông ông Gôhan ở bên phải' npc=0 map=21 (at map 39 700,384)
+10:39:30 MAP 21 'Nhà Gôhan' pos 60,336 mobs=0 npcs=[4@348,336 3@84,336 0@228,336] items=0
+10:39:30 TASK next sub -> Nói chuyện với ông ông Gôhan
+10:39:30 NOTICE: Nhiệm vụ hiện tại của bạn là Nói chuyện với ông ông Gôhan
+10:39:31 ARRIVED map 21 via 'Nhà Gôhan'
+10:39:33 STEP 'Nói chuyện với ông ông Gôhan' npc=0 map=21 (at map 21 60,336)
+10:39:33 TASK next sub -> Mở rương đồ
+10:39:36 STEP 'Mở rương đồ' npc=3 map=21 (at map 21 228,336)
+10:39:37 TASK next sub -> Thu hoạch đậu thần
+10:39:39 STEP 'Thu hoạch đậu thần' npc=4 map=21 (at map 21 84,336)
+10:39:41 TASK next sub -> Báo cáo với ông ông Gôhan
+10:39:41 NOTICE: Bạn vừa thu hoạch được 5 hạt Đậu thần cấp 1
+10:39:43 STEP 'Báo cáo với ông ông Gôhan' npc=0 map=21 (at map 21 348,336)
+10:39:44 TASK Nhiệm vụ tập luyện [1] sub 0: Đánh ngã 5 mộc nhân 0/5
+10:39:44 NOTICE: Nhiệm vụ tiếp theo của bạn là Đánh ngã 5 mộc nhân
+10:39:46 STEP 'Đánh ngã 5 mộc nhân' npc=-1 map=-1 (at map 21 228,336)
+10:39:47 MAP 0 'Làng Aru' pos 332,432 mobs=4 npcs=[7@228,432 6@492,432] items=0
+10:39:47 NOTICE: Nhiệm vụ hiện tại của bạn là Đánh ngã 5 mộc nhân
+10:39:48 ARRIVED map 0 via 'Làng Aru'
+10:39:49 TASK count 1/5
+10:39:49 NOTICE: Bạn đánh được 1/5 mộc nhân
+10:39:51 STEP 'Đánh ngã 5 mộc nhân' npc=-1 map=-1 (at map 0 660,432)
+10:39:51 TASK count 2/5
+10:39:51 NOTICE: Bạn đánh được 2/5 mộc nhân
+10:39:53 STEP 'Đánh ngã 5 mộc nhân' npc=-1 map=-1 (at map 0 780,432)
+10:39:54 TASK count 3/5
+10:39:54 NOTICE: Bạn đánh được 3/5 mộc nhân
+10:39:56 STEP 'Đánh ngã 5 mộc nhân' npc=-1 map=-1 (at map 0 900,432)
+10:40:01 TASK count 4/5
+10:40:01 NOTICE: Bạn đánh được 4/5 mộc nhân
+10:40:03 STEP 'Đánh ngã 5 mộc nhân' npc=-1 map=-1 (at map 0 780,432)
+10:40:07 TASK next sub -> Báo cáo với ông ông Gôhan
+10:40:07 NOTICE: Chúc mừng bạn đã hoàn thành nhiệm vụ. Nào, bây giờ bạn     có thể gặp ông Gôhan để báo cáo rồi!
+10:40:09 STEP 'Báo cáo với ông ông Gôhan' npc=0 map=21 (at map 0 900,432)
+10:40:11 MAP 21 'Nhà Gôhan' pos 489,336 mobs=0 npcs=[4@348,336 3@84,336 0@228,336] items=0
+10:40:11 NOTICE: Nhiệm vụ hiện tại của bạn là Báo cáo với ông ông Gôhan
+10:40:12 ARRIVED map 21 via 'Nhà Gôhan'
+10:40:13 TASK Nhiệm vụ tìm thức ăn [2] sub 0: Thu thập 10 đùi gà 0/10
+10:40:13 NOTICE: Nhiệm vụ tiếp theo của bạn là Thu thập 10 đùi gà
+10:40:15 STEP 'Thu thập 10 đùi gà' npc=-1 map=1 (at map 21 228,336)
+10:40:16 MAP 0 'Làng Aru' pos 332,432 mobs=4 npcs=[7@228,432 6@492,432] items=0
+10:40:16 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:40:17 ARRIVED map 0 via 'Làng Aru'
+10:40:20 MAP 1 'Đồi hoa cúc' pos 60,384 mobs=4 npcs=[6@468,312] items=0
+10:40:20 NOTICE: Nhiệm vụ hiện tại của bạn là Thu thập 10 đùi gà
+10:40:21 ARRIVED map 1 via 'Đồi hoa cúc'
+10:40:33 TASK count 1/10
+10:40:33 NOTICE: Bạn thu thập được 1/10 đùi gà
+10:40:34 STEP 'Thu thập 10 đùi gà' npc=-1 map=1 (at map 1 348,384)
+10:40:45 TASK count 2/10
+10:40:45 NOTICE: Bạn thu thập được 2/10 đùi gà
+10:40:47 STEP 'Thu thập 10 đùi gà' npc=-1 map=1 (at map 1 348,384)
+10:40:57 TASK count 3/10
+10:40:57 NOTICE: Bạn thu thập được 3/10 đùi gà
+10:40:59 STEP 'Thu thập 10 đùi gà' npc=-1 map=1 (at map 1 540,408)
+10:41:10 TASK count 4/10
+10:41:10 NOTICE: Bạn thu thập được 4/10 đùi gà
+10:41:12 STEP 'Thu thập 10 đùi gà' npc=-1 map=1 (at map 1 348,384)
+10:42:43 STEP 'Thu thập 10 đùi gà' npc=-1 map=1 (at map 1 540,408)
+10:44:15 STEP 'Thu thập 10 đùi gà' npc=-1 map=1 (at map 1 540,408)
+10:45:47 STEP 'Thu thập 10 đùi gà' npc=-1 map=1 (at map 1 540,408)
+10:47:19 FINDING: Kẹt ở nhiệm vụ 2.0 Thu thập 10 đùi gà (map 1), thông báo cuối: 'Bạn thu thập được 4/10 đùi gà', menu cuối: ''
+10:47:19 SUMMARY task=2 'Nhiệm vụ tìm thức ăn [2]' sub=0 'Thu thập 10 đùi gà' count=4
+10:47:19 STEPS DONE {0.0 Di chuyển tới mũi tên chỉ dẫn=1, 0.1 Hãy đi đến nhà ông ông Gôhan ở bên phải=1, 0.2 Nói chuyện với ông ông Gôhan=1, 0.3 Mở rương đồ=1, 0.4 Thu hoạch đậu thần=1, 0.5 Báo cáo với ông ông Gôhan=1, 1.0 Đánh ngã 5 mộc nhân=1, 1.1 Báo cáo với ông ông Gôhan=1}
+10:47:19 FINDINGS 1
+10:47:19  - Kẹt ở nhiệm vụ 2.0 Thu thập 10 đùi gà (map 1), thông báo cuối: 'Bạn thu thập được 4/10 đùi gà', menu cuối: ''

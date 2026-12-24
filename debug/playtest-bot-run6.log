@@ -1,0 +1,57 @@
+10:53:21 TASK Nhiệm vụ sao băng [3] sub 1: Đi khám phá vật thể lạ 0/1
+10:53:21 MAP 21 'Nhà Gôhan' pos 228,336 mobs=0 npcs=[4@348,336 3@84,336 0@228,336] items=1
+10:53:21 NOTICE: Hôm nay bạn sẽ nhận được từ 1 đến 2 viên ngọc khi tiêu diệt 1 con quái
+10:53:21 NOTICE: Nhiệm vụ hiện tại của bạn là Đi khám phá vật thể lạ
+10:53:21 NOTICE: Nhiệm vụ hiện tại của bạn là Đi khám phá vật thể lạ
+10:53:24 STEP 'Đi khám phá vật thể lạ' npc=-1 map=39 (at map 21 228,336)
+10:53:24 FINDING: Nhiệm vụ chỉ tới map 39 (không có waypoint vào), bot đi map 42 cùng tên thay thế
+10:53:25 MAP 0 'Làng Aru' pos 332,432 mobs=4 npcs=[7@228,432 6@492,432] items=0
+10:53:25 NOTICE: Nhiệm vụ hiện tại của bạn là Đi khám phá vật thể lạ
+10:53:26 ARRIVED map 0 via 'Làng Aru'
+10:53:27 MAP 42 'Vách núi Aru' pos 1380,432 mobs=0 npcs=[21@588,408] items=1
+10:53:27 NOTICE: Nhiệm vụ hiện tại của bạn là Đi khám phá vật thể lạ
+10:53:29 ARRIVED map 42 via 'Vách núi Aru'
+10:53:29 FIGHT map 42 alive mobs 0/0 hits=0 kills=0 drops=0 picks=0 deaths=0 peas=0
+10:53:33 TASK next sub -> Báo cáo với ông ông Gôhan
+10:53:33 NOTICE: Hãy bế cậu bé về nhà!
+10:53:35 STEP 'Báo cáo với ông ông Gôhan' npc=0 map=21 (at map 42 70,288)
+10:53:39 MAP 0 'Làng Aru' pos 60,432 mobs=4 npcs=[7@228,432 6@492,432] items=0
+10:53:39 NOTICE: Nhiệm vụ hiện tại của bạn là Báo cáo với ông ông Gôhan
+10:53:40 ARRIVED map 0 via 'Làng Aru'
+10:53:41 MAP 21 'Nhà Gôhan' pos 489,336 mobs=0 npcs=[4@348,336 3@84,336 0@228,336] items=1
+10:53:41 NOTICE: Nhiệm vụ hiện tại của bạn là Báo cáo với ông ông Gôhan
+10:53:43 ARRIVED map 21 via 'Nhà Gôhan'
+10:53:43 TASK Nhiệm vụ thử thách [4] sub 0: Đánh 3 con khủng long mẹ 0/3
+10:53:43 NOTICE: Nhiệm vụ tiếp theo của bạn là Đánh 3 con khủng long mẹ
+10:53:46 STEP 'Đánh 3 con khủng long mẹ' npc=-1 map=-1 (at map 21 228,336)
+10:53:46 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=1 deaths=0 peas=1
+10:54:06 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=2
+10:54:26 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=3
+10:54:47 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=4
+10:55:07 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=5
+10:55:17 STEP 'Đánh 3 con khủng long mẹ' npc=-1 map=-1 (at map 21 633,315)
+10:55:17 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=6
+10:55:38 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=7
+10:55:58 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=8
+10:56:19 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=9
+10:56:39 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=10
+10:56:49 STEP 'Đánh 3 con khủng long mẹ' npc=-1 map=-1 (at map 21 633,315)
+10:56:49 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=11
+10:57:10 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=12
+10:57:30 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=13
+10:57:50 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=14
+10:58:11 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=15
+10:58:21 STEP 'Đánh 3 con khủng long mẹ' npc=-1 map=-1 (at map 21 633,315)
+10:58:21 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=16
+10:58:41 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=17
+10:59:02 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=18
+10:59:22 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=19
+10:59:43 FIGHT map 21 alive mobs 0/0 hits=0 kills=0 drops=0 picks=2 deaths=0 peas=20
+10:59:53 FINDING: Kẹt ở nhiệm vụ 4.0 Đánh 3 con khủng long mẹ (map 21), thông báo cuối: 'Nhiệm vụ tiếp theo của bạn là Đánh 3 con khủng long mẹ', menu cuối: ''
+10:59:53 SUMMARY task=4 'Nhiệm vụ thử thách [4]' sub=0 'Đánh 3 con khủng long mẹ' count=0
+10:59:53 STEPS DONE {3.1 Đi khám phá vật thể lạ=1, 3.2 Báo cáo với ông ông Gôhan=1}
+10:59:53 STATS hits=0 kills=0 drops=0 picks=2 deaths=0 peas=21
+10:59:53 RECV cmd counts {-128=6, -119=1, -107=1, -103=12, -99=4, -94=1, -93=1, -90=6, -82=1, -77=1, -74=1, -69=1, -68=8, -64=8, -53=1, -42=8, -36=8, -31=1, -30=52, -29=1, -28=1, -27=1, -25=9, -24=5, -22=5, -20=2, -7=73, -5=12, -3=2, 31=17, 38=1, 40=2, 41=1, 50=1, 93=9, 112=1}
+10:59:53 FINDINGS 2
+10:59:53  - Nhiệm vụ chỉ tới map 39 (không có waypoint vào), bot đi map 42 cùng tên thay thế
+10:59:53  - Kẹt ở nhiệm vụ 4.0 Đánh 3 con khủng long mẹ (map 21), thông báo cuối: 'Nhiệm vụ tiếp theo của bạn là Đánh 3 con khủng long mẹ', menu cuối: ''

@@ -1,0 +1,410 @@
+[2026-12-24 11:21:06 ERROR Controller:566] Err controller message command: -118
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readInt(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:535)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:06 ERROR Controller:566] Err controller message command: -118
+java.lang.NullPointerException: Cannot read field "id" because "<local5>" is null
+	at nro.server.Controller.onMessage(Controller.java:536)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:07 ERROR Controller:566] Err controller message command: -105
+java.lang.NullPointerException: Cannot read field "type" because "<local5>" is null
+	at nro.server.Controller.onMessage(Controller.java:395)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:07 ERROR Controller:566] Err controller message command: -105
+java.lang.NullPointerException: Cannot read field "type" because "<local5>" is null
+	at nro.server.Controller.onMessage(Controller.java:395)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:07 ERROR Controller:566] Err controller message command: -104
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readInt(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:221)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:10 ERROR Controller:566] Err controller message command: -76
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:58)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:10 ERROR Controller:566] Err controller message command: -76
+java.lang.NullPointerException: Cannot read field "playerTask" because "player" is null
+	at nro.services.TaskService.rewardAchivement(TaskService.java:3268)
+	at nro.server.Controller.onMessage(Controller.java:58)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:11 ERROR Controller:566] Err controller message command: -67
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readInt(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:286)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:11 ERROR Controller:566] Err controller message command: -66
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedShort(Unknown Source)
+	at java.base/java.io.DataInputStream.readShort(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:293)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:13 ERROR Controller:566] Err controller message command: -41
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:387)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:13 ERROR Log:57] nro.services.func.UseItem: null
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.services.func.UseItem.getItem(UseItem.java:86)
+	at nro.server.Controller.onMessage(Controller.java:384)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:13 ERROR Log:57] nro.services.func.UseItem: Cannot read field "setClothes" because "<local3>" is null
+java.lang.NullPointerException: Cannot read field "setClothes" because "<local3>" is null
+	at nro.services.func.UseItem.getItem(UseItem.java:112)
+	at nro.server.Controller.onMessage(Controller.java:384)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:14 ERROR Controller:566] Err controller message command: -32
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedShort(Unknown Source)
+	at java.base/java.io.DataInputStream.readShort(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:311)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:14 ERROR Log:57] nro.server.Controller: null
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.messageNotLogin(Controller.java:641)
+	at nro.server.Controller.onMessage(Controller.java:542)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:14 ERROR Log:57] nro.server.Controller: null
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.messageNotMap(Controller.java:668)
+	at nro.server.Controller.onMessage(Controller.java:532)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:18 ERROR Controller:566] Err controller message command: 11
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:466)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:23 ERROR Controller:566] Err controller message command: 66
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedShort(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:290)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:23 ERROR Controller:566] Err controller message command: 66
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readFully(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:290)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:43 ERROR Controller:566] Err controller message command: -118
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readInt(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:535)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:44 ERROR Controller:566] Err controller message command: -104
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readInt(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:221)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:44 ERROR Controller:566] Err controller message command: -103
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:211)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:46 ERROR Log:57] nro.services.func.TransactionService: null
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.services.func.TransactionService.controller(TransactionService.java:54)
+	at nro.server.Controller.onMessage(Controller.java:117)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:46 ERROR Controller:566] Err controller message command: -81
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:266)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:46 ERROR Controller:566] Err controller message command: -81
+java.lang.NegativeArraySizeException: -35
+	at nro.server.Controller.onMessage(Controller.java:267)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:47 ERROR Controller:566] Err controller message command: -79
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readInt(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:173)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:47 ERROR Controller:566] Err controller message command: -76
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:58)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:47 ERROR Controller:566] Err controller message command: -76
+java.lang.IndexOutOfBoundsException: Index -114 out of bounds for length 16
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Unknown Source)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Unknown Source)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Unknown Source)
+	at java.base/java.util.Objects.checkIndex(Unknown Source)
+	at java.base/java.util.ArrayList.get(Unknown Source)
+	at nro.services.TaskService.rewardAchivement(TaskService.java:3268)
+	at nro.server.Controller.onMessage(Controller.java:58)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:47 ERROR Controller:566] Err controller message command: -71
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedShort(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:168)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:47 ERROR Controller:566] Err controller message command: -71
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readFully(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:168)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:48 ERROR Controller:566] Err controller message command: -67
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readInt(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:286)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:48 ERROR Controller:566] Err controller message command: -66
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedShort(Unknown Source)
+	at java.base/java.io.DataInputStream.readShort(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:293)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:48 ERROR Controller:566] Err controller message command: -63
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:307)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:48 ERROR Controller:566] Err controller message command: -62
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:302)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:48 ERROR Controller:566] Err controller message command: -60
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readInt(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:514)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:49 ERROR Controller:566] Err controller message command: -50
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readInt(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:360)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:50 ERROR Controller:566] Err controller message command: -47
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedShort(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:370)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:50 ERROR Controller:566] Err controller message command: -47
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readFully(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:370)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:50 ERROR Log:57] nro.services.Service: null
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.services.Service.useSkillNotFocus(Service.java:1608)
+	at nro.server.Controller.onMessage(Controller.java:334)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:50 ERROR Log:57] nro.services.func.UseItem: null
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.services.func.UseItem.doItem(UseItem.java:129)
+	at nro.server.Controller.onMessage(Controller.java:391)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:50 ERROR Controller:566] Err controller message command: -41
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:387)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:50 ERROR Log:57] nro.services.func.UseItem: null
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.services.func.UseItem.getItem(UseItem.java:86)
+	at nro.server.Controller.onMessage(Controller.java:384)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:51 ERROR Controller:566] Err controller message command: -34
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:80)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:51 ERROR Controller:566] Err controller message command: -32
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedShort(Unknown Source)
+	at java.base/java.io.DataInputStream.readShort(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:311)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:52 ERROR Log:57] nro.server.Controller: null
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.messageNotLogin(Controller.java:641)
+	at nro.server.Controller.onMessage(Controller.java:542)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:52 ERROR Log:57] nro.server.Controller: null
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.messageNotMap(Controller.java:668)
+	at nro.server.Controller.onMessage(Controller.java:532)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:52 ERROR Controller:566] Err controller message command: -20
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedShort(Unknown Source)
+	at java.base/java.io.DataInputStream.readShort(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:527)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:55 ERROR Controller:566] Err controller message command: 6
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:133)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:55 ERROR Controller:566] Err controller message command: 7
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:145)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:55 ERROR Controller:566] Err controller message command: 11
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:466)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:56 ERROR Controller:566] Err controller message command: 21
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:162)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:57 ERROR Controller:566] Err controller message command: 22
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:316)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:58 ERROR Controller:566] Err controller message command: 33
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedShort(Unknown Source)
+	at java.base/java.io.DataInputStream.readShort(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:490)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:58 ERROR Controller:566] Err controller message command: 34
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedShort(Unknown Source)
+	at java.base/java.io.DataInputStream.readShort(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:500)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:59 ERROR Controller:566] Err controller message command: 44
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedShort(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:471)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:21:59 ERROR Controller:566] Err controller message command: 44
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readFully(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:471)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:22:00 ERROR Controller:566] Err controller message command: 54
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(Unknown Source)
+	at java.base/java.io.DataInputStream.readByte(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:509)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:22:01 ERROR Controller:566] Err controller message command: 66
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedShort(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:290)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-24 11:22:01 ERROR Controller:566] Err controller message command: 66
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readFully(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at java.base/java.io.DataInputStream.readUTF(Unknown Source)
+	at nro.server.Controller.onMessage(Controller.java:290)
+	at nro.server.io.MessageCollector.run(MessageCollector.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)

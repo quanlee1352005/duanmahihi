@@ -1,0 +1,14 @@
+10:38:36 CREATE CHAR botdau01
+10:38:36 TASK Nhiệm vụ bất khả thi [20] sub 0: Đạt 50 triệu sức mạnh 0/-1
+10:38:36 MAP 39 'Vách núi Aru' pos 100,384 mobs=0 npcs=[] items=0
+10:38:36 NOTICE: Hôm nay bạn sẽ nhận được từ 1 đến 2 viên ngọc khi tiêu diệt 1 con quái
+10:38:36 NOTICE: Nhiệm vụ hiện tại của bạn là Đạt 50 triệu sức mạnh
+10:38:36 NOTICE: Nhiệm vụ hiện tại của bạn là Đạt 50 triệu sức mạnh
+10:38:40 STEP 'Đạt 50 triệu sức mạnh' npc=-1 map=-1 (at map 39 100,384)
+10:38:40 FINDING: Bot chưa biết làm bước 'Đạt 50 triệu sức mạnh' (task 20)
+10:38:41 FINDING: Kẹt ở nhiệm vụ 20.0 Đạt 50 triệu sức mạnh (map 39), thông báo cuối: 'Nhiệm vụ hiện tại của bạn là Đạt 50 triệu sức mạnh', menu cuối: ''
+10:38:41 SUMMARY task=20 'Nhiệm vụ bất khả thi [20]' sub=0 'Đạt 50 triệu sức mạnh' count=0
+10:38:41 STEPS DONE {}
+10:38:41 FINDINGS 2
+10:38:41  - Bot chưa biết làm bước 'Đạt 50 triệu sức mạnh' (task 20)
+10:38:41  - Kẹt ở nhiệm vụ 20.0 Đạt 50 triệu sức mạnh (map 39), thông báo cuối: 'Nhiệm vụ hiện tại của bạn là Đạt 50 triệu sức mạnh', menu cuối: ''
