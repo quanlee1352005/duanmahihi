@@ -8,6 +8,7 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
 
 ### Sửa lỗi
 
+- **B23**: các `getConnectionFor...()` trả về connection dùng chung, nhưng hàng chục chỗ bọc nó trong try-with-resources nên đóng luôn connection mà luồng khác đang dùng. Giờ các hàm này trả về proxy bỏ qua `close()`, connection thật được mở lại khi hỏng. Gộp 9 hàm trùng lặp thành `DBService.shared(slot)` (`fix/shared-connection-close`).
 - `Zone.humanoids`: `remove` không khóa trong khi `add` có khóa, nên khi mini pet theo chủ đổi map thì `ArrayIndexOutOfBoundsException` trong `Zone.removePlayer`. Đổi sang `CopyOnWriteArrayList`, xử lý luôn các vòng lặp không khóa. Crawl ở map 7 tìm ra lỗi này (`fix/zone-humanoids-race`).
 - NPC map 153 "Map Bang Hội": mở NPC khi không có bang thì NPE. Trưởng bang mỗi lần mở menu là bang tự lên 1 cấp, vì chuỗi hiển thị dùng `clan.level++`. Crawl tìm ra lỗi này (`fix/clan-npc-menu`).
 
