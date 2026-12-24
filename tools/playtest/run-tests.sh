@@ -170,7 +170,7 @@ sleep 2
 new_errors=$(( $(grep -c ERROR "$err_log") - err0 ))
 if [ "$new_errors" -eq 0 ]; then pass "no new server errors"; else
   fail "$new_errors new ERROR entries in $err_log"
-  tail -n +1 "$err_log" | grep -A2 ERROR | tail -30 > "$out/new-errors.txt"
+  python tools/playtest/attribute_errors.py "$err_log" "$err0" "$out"/*.log > "$out/new-errors.txt"
 fi
 
 echo "---"

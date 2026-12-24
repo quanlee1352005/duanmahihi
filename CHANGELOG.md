@@ -8,10 +8,12 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
 
 ### Sửa lỗi
 
+- `Zone.humanoids`: `remove` không khóa trong khi `add` có khóa, nên khi mini pet theo chủ đổi map thì `ArrayIndexOutOfBoundsException` trong `Zone.removePlayer`. Đổi sang `CopyOnWriteArrayList`, xử lý luôn các vòng lặp không khóa. Crawl ở map 7 tìm ra lỗi này (`fix/zone-humanoids-race`).
 - NPC map 153 "Map Bang Hội": mở NPC khi không có bang thì NPE. Trưởng bang mỗi lần mở menu là bang tự lên 1 cấp, vì chuỗi hiển thị dùng `clan.level++`. Crawl tìm ra lỗi này (`fix/clan-npc-menu`).
 
 ### Test
 
+- `run-tests.sh`: `new-errors.txt` chỉ in lỗi mới, kèm hành động của bot ngay trước lỗi.
 - `run-tests.sh` thêm bước kiểm tra tiến độ nhiệm vụ được lưu vào DB khi thoát, và chế độ `DEEP=1`: crawl mọi map và menu NPC (nhân vật thường + admin), các ca đăng nhập lỗi, nhiều bot chơi cùng lúc. Lỗi server được gắn với hành động bot gây ra (`attribute_errors.py`) (`test/deep-local`).
 
 - CI: client MariaDB trên runner Ubuntu 26.04 bắt buộc TLS mà container DB không có, nên import DB lỗi (`ERROR 2026`). Thêm `--skip-ssl`, nâng các action lên v5 (`fix/ci-mariadb-ssl`).
