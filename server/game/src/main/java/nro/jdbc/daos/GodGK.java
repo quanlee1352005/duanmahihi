@@ -52,13 +52,15 @@ public class GodGK {
         ResultSet rs = null;
         try {
             Connection conn = DBService.gI().getConnectionForLogin();
-            String query = "select * from account where username = ? and password = ? limit 1";
+            String query = "select * from account where username = ? limit 1";
             ps = conn.prepareStatement(query);
             ps.setString(1, session.uu);
-            ps.setString(2, session.pp);
             rs = ps.executeQuery();
-            if (rs.next()) {
+            if (rs.next() && Passwords.verify(session.pp, rs.getString("password"))) {
                 session.userId = rs.getInt("account.id");
+                if (!Passwords.isHashed(rs.getString("password"))) {
+                    AccountDAO.updateAccount(session);
+                }
                 Session plInGame = Client.gI().getSession(session);
                 if (plInGame != null) {
                     Service.getInstance().sendThongBaoOK(plInGame, "Máy chủ tắt hoặc mất sóng!");

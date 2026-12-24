@@ -70,6 +70,19 @@ public class Input {
             for (int i = 0; i < text.length; i++) {
                 text[i] = msg.reader().readUTF();
             }
+            // Form quan tri: chi admin duoc gui
+            switch (player.iDMark.getTypeInput()) {
+                case SEND_ITEM_OP:
+                case FIND_PLAYER:
+                case CHANGE_NAME:
+                case TANG_NGOC_HONG:
+                case TANG_SKH:
+                case ADD_ITEM:
+                    if (!player.isAdmin()) {
+                        return;
+                    }
+                    break;
+            }
             switch (player.iDMark.getTypeInput()) {
                 case SEND_ITEM_OP:
                     if (player.isAdmin()) {

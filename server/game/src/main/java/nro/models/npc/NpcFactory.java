@@ -5917,6 +5917,15 @@ public class NpcFactory {
         Npc npc = new Npc(-1, -1, -1, -1, ConstNpc.CON_MEO, 351) {
             @Override
             public void confirmMenu(Player player, int select) {
+                // Menu quan tri: kiem tra lai quyen khi nhan lua chon
+                switch (player.iDMark.getIndexMenu()) {
+                    case ConstNpc.HOP_QUA_THAN_LINH:
+                    case ConstNpc.MENU_FIND_PLAYER:
+                        if (!player.isAdmin()) {
+                            return;
+                        }
+                        break;
+                }
                 switch (player.iDMark.getIndexMenu()) {
 
                     case ConstNpc.CONFIRM_DIALOG:

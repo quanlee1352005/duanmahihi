@@ -24,7 +24,7 @@ public class AccountDAO {
         PreparedStatement ps = null;
         try (Connection con = DBService.gI().getConnectionForGetPlayer();) {
             ps = con.prepareStatement("update account set password = ? where id = ? and username = ?");
-            ps.setString(1, session.pp);
+            ps.setString(1, Passwords.hash(session.pp));
             ps.setInt(2, session.userId);
             ps.setString(3, session.uu);
             ps.executeUpdate();
@@ -104,7 +104,7 @@ public class AccountDAO {
                 ps = con.prepareStatement("insert into account(username,password) values (?,?)",
                         Statement.RETURN_GENERATED_KEYS);
                 ps.setString(1, user);
-                ps.setString(2, password);
+                ps.setString(2, Passwords.hash(password));
                 ps.executeUpdate();
                 ResultSet rs = ps.getGeneratedKeys();
                 rs.next();

@@ -45,12 +45,19 @@ public class User {
         ResultSet rs = null;
         try {
             Connection conn = DbManager.getInstance().getConnectionForLogin();
-            String query = "select * from account where username = ? and password = ? limit 1";
+            String query = "select * from account where username = ? limit 1";
             ps = conn.prepareStatement(query);
             ps.setString(1, this.username);
-            ps.setString(2, this.password);
             rs = ps.executeQuery();
-            if (rs.next()) {
+            if (rs.next() && Passwords.verify(this.password, rs.getString("password"))) {
+                if (!Passwords.isHashed(rs.getString("password"))) {
+                    try (java.sql.PreparedStatement update = conn
+                            .prepareStatement("update account set password = ? where id = ?")) {
+                        update.setString(1, Passwords.hash(this.password));
+                        update.setInt(2, rs.getInt("id"));
+                        update.executeUpdate();
+                    }
+                }
                 int waitLogin;
                 this.userID = rs.getInt("account.id");
                 int serverLogin = rs.getInt("server_login");

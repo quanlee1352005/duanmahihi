@@ -490,7 +490,7 @@ public class Service {
                 try (PreparedStatement ps = connection
                         .prepareStatement("INSERT INTO account (username, password) VALUES (?, ?)")) {
                     ps.setString(1, user);
-                    ps.setString(2, pass);
+                    ps.setString(2, nro.jdbc.daos.Passwords.hash(pass));
                     ps.executeUpdate();
                 }
             } catch (SQLException e) {
