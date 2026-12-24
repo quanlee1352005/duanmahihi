@@ -3265,8 +3265,12 @@ public class TaskService {
     }
 
     public void rewardAchivement(Player player, byte id) {
+        if (id < 0 || id >= player.playerTask.achivements.size()) {
+            return;
+        }
         Achivement achivement = player.playerTask.achivements.get(id);
-        if (achivement.isFinish()) {
+        // claim once: without isReceive the same reward could be taken again and again
+        if (achivement.isFinish() && !achivement.isReceive()) {
             player.inventory.ruby += achivement.getMoney();
             Service.getInstance().sendMoney(player);
             achivement.setReceive(true);

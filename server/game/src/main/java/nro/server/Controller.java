@@ -52,13 +52,19 @@ public class Controller {
             }
             switch (cmd) {
                 case Cmd.KIGUI:
-                    KiGuiShop.getInstance().handler(player, _msg);
+                    if (player != null) {
+                        KiGuiShop.getInstance().handler(player, _msg);
+                    }
                     break;
                 case Cmd.ACHIEVEMENT:
-                    TaskService.gI().rewardAchivement(player, _msg.reader().readByte());
+                    if (player != null) {
+                        TaskService.gI().rewardAchivement(player, _msg.reader().readByte());
+                    }
                     break;
                 case Cmd.RADA_CARD:
-                    RadaService.getInstance().controller(player, _msg);
+                    if (player != null) {
+                        RadaService.getInstance().controller(player, _msg);
+                    }
                     break;
                 case -127:
                     if (player != null) {
@@ -176,7 +182,7 @@ public class Controller {
                 case -113:
                     if (player != null) {
                         PlayerSkill playerSkill = player.playerSkill;
-                        int len = _msg.reader().available();
+                        int len = Math.min(_msg.reader().available(), playerSkill.skillShortCut.length);
                         for (int i = 0; i < len; i++) {
                             byte b = _msg.reader().readByte();
                             playerSkill.skillShortCut[i] = b;
@@ -239,6 +245,7 @@ public class Controller {
                             break;
                         }
                     }
+                    break;
                 case -7:
                     if (player != null) {
                         int toX = player.location.x;
@@ -264,7 +271,11 @@ public class Controller {
                 case -81:
                     if (player != null) {
                         _msg.reader().readByte();
-                        int[] indexItem = new int[_msg.reader().readByte()];
+                        int count = _msg.reader().readByte();
+                        if (count < 0 || count > _msg.reader().available()) {
+                            break;
+                        }
+                        int[] indexItem = new int[count];
                         for (int i = 0; i < indexItem.length; i++) {
                             indexItem[i] = _msg.reader().readByte();
                         }
@@ -381,7 +392,9 @@ public class Controller {
                     }
                     break;
                 case -40:
-                    UseItem.gI().getItem(_session, _msg);
+                    if (player != null) {
+                        UseItem.gI().getItem(_session, _msg);
+                    }
                     break;
                 case -41:
                     Service.getInstance().sendCaption(_session, _msg.reader().readByte());
@@ -392,6 +405,9 @@ public class Controller {
                     }
                     break;
                 case -105: // Nhẫn thời không
+                    if (player == null) {
+                        break;
+                    }
                     if (player.type == 0 && player.maxTime == 30) {
                         ChangeMapService.gI().changeMap(player, 102, 0, 100, 336);
                     } else if (player.type == 1 && player.maxTime == 5) {
@@ -533,7 +549,7 @@ public class Controller {
                     break;
                 case -118:
                     int pId = _msg.reader().readInt();
-                    if (pId != -1 && player.id != pId) {
+                    if (player != null && pId != -1 && player.id != pId) {
 //                        SieuHangService.gI().startChallenge(player, pId);
                         Service.getInstance().sendThongBao(player, "Không thể thực hiện");
                     }
@@ -555,6 +571,7 @@ public class Controller {
                     if (player != null) {
                         PlayerService.gI().hoiSinh(player);
                     }
+                    break;
                 default:
 //                    Util.log("CMD: " + cmd);
                     break;
@@ -562,6 +579,8 @@ public class Controller {
             if (_session.logCheck) {
 //                System.out.println("Time do controller (" + cmd + "): " + (System.currentTimeMillis() - st) + " ms");
             }
+        } catch (java.io.EOFException e) {
+            // packet shorter than the fields this handler reads: malformed client data, drop it
         } catch (Exception e) {
             logger.error("Err controller message command: " + _msg.command, e);
 //            Log.logException(Controller.class, e);

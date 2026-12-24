@@ -54,6 +54,10 @@ public class Log {
     }
 
     public static void error(Class clazz, Exception ex) {
+        // EOFException here means a client packet shorter than its handler expects: malformed input, not a server bug
+        if (ex instanceof java.io.EOFException) {
+            return;
+        }
         logger.error(clazz.getName() + ": " + ex.getMessage(), ex);
     }
 
