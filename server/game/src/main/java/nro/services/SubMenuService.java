@@ -30,6 +30,10 @@ public class SubMenuService {
     }
 
     public void controller(Player player, int playerTarget, int menuId) {
+        // ban / give pet: playerTarget and menuId come from the client (-30 sub 64)
+        if (player == null || !player.isAdmin()) {
+            return;
+        }
         Player plTarget = Client.gI().getPlayer(playerTarget);
         switch (menuId) {
             case BAN:

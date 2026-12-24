@@ -6215,14 +6215,14 @@ public class NpcFactory {
                         }
                         break;
                     case ConstNpc.BAN_PLAYER:
-                        if (select == 0) {
+                        if (select == 0 && player.isAdmin()) {
                             PlayerService.gI().banPlayer((Player) PLAYERID_OBJECT.get(player.id));
                             Service.getInstance().sendThongBao(player,
                                     "Ban người chơi " + ((Player) PLAYERID_OBJECT.get(player.id)).name + " thành công");
                         }
                         break;
                     case ConstNpc.BUFF_PET:
-                        if (select == 0) {
+                        if (select == 0 && player.isAdmin()) {
                             Player pl = (Player) PLAYERID_OBJECT.get(player.id);
                             if (pl.pet == null) {
                                 PetService.gI().createNormalPet(pl);
@@ -6233,6 +6233,9 @@ public class NpcFactory {
                         break;
 
                     case ConstNpc.MENU_ADMIN:
+                        if (!player.isAdmin()) {
+                            break;
+                        }
                         switch (select) {
                             case 0:
                                 for (int i = 14; i <= 20; i++) {
@@ -6263,6 +6266,9 @@ public class NpcFactory {
                         }
                         break;
                     case ConstNpc.MENU_BUFF_DO:
+                        if (!player.isAdmin()) {
+                            break;
+                        }
                         switch (select) {
                             case 0:
                                 NpcService.gI().createMenuConMeo(player, ConstNpc.HOP_QUA_THAN_LINH, 9840,
@@ -6278,6 +6284,9 @@ public class NpcFactory {
                         }
                         break;
                     case ConstNpc.BAO_TRI:
+                        if (!player.isAdmin()) {
+                            break;
+                        }
                         switch (select) {
                             case 0: {
                                 Maintenance.gI().start(5);
