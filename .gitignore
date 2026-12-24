@@ -1,0 +1,32 @@
+# Maven build output (rebuild with: mvn package)
+target/
+*.jar
+
+# Runtime logs
+server/game/log/*
+!server/game/log/.gitkeep
+
+# IDE
+.idea/
+*.iml
+nbactions.xml
+nb-configuration.xml
+.vscode/
+.vs/
+
+# Client builds go to GitHub Releases, not git
+client/**/*.rar
+client/**/*.zip
+client/build/
+
+# Local secrets / overrides
+*.local.properties
+.env
+
+# Unity (when client source lands in client/)
+client/**/Library/
+client/**/Temp/
+client/**/Logs/
+client/**/obj/
+client/**/UserSettings/
+client/**/Build/
