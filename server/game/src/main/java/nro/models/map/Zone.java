@@ -69,7 +69,8 @@ public class Zone {
         this.map = map;
         this.zoneId = zoneId;
         this.maxPlayer = maxPlayer;
-        this.humanoids = new ArrayList<>();
+        // read on every skill/move, written only on join/leave; remove() and iterations were unsynchronized
+        this.humanoids = new java.util.concurrent.CopyOnWriteArrayList<>();
         this.notBosses = new ArrayList<>();
         this.players = new ArrayList<>();
         this.bosses = new ArrayList<>();
