@@ -476,7 +476,8 @@ public class Service {
                 sendThongBaoOK(session, "Mật khẩu phải có độ dài 5-18 ký tự");
                 return;
             }
-            try (Connection connection = DBService.gI().getConnectionForGame();
+            // own pooled connection: getConnectionForGame() is shared, closing it breaks other threads
+            try (Connection connection = DBService.gI().getConnection();
                     PreparedStatement preparedStatement = connection
                             .prepareStatement("SELECT id FROM `account` WHERE username = ?")) {
                 preparedStatement.setString(1, user);
