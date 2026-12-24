@@ -6,6 +6,10 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
 
 ## Chưa phát hành
 
+### Sửa lỗi
+
+- NPC map 153 "Map Bang Hội": mở NPC khi không có bang thì NPE. Trưởng bang mỗi lần mở menu là bang tự lên 1 cấp, vì chuỗi hiển thị dùng `clan.level++`. Crawl tìm ra lỗi này (`fix/clan-npc-menu`).
+
 ### Test
 
 - CI: client MariaDB trên runner Ubuntu 26.04 bắt buộc TLS mà container DB không có, nên import DB lỗi (`ERROR 2026`). Thêm `--skip-ssl`, nâng các action lên v5 (`fix/ci-mariadb-ssl`).
