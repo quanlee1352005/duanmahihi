@@ -292,6 +292,7 @@ public class MobService {
                                 "Con thằn lằn mẹ này không giữ ngọc, hãy tìm con thằn lằn mẹ khác");
                     }
                 }
+                break;
             case ConstMob.OC_MUON_HON:
                 if (TaskService.gI().getIdTask(player) == ConstTask.TASK_14_1) {
                     // if (Util.isTrue(1, 3)) {

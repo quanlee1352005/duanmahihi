@@ -592,11 +592,13 @@ public class Service {
                 }
 
             }
-            if (text.equals("baotri_")) {
-                int giay = Integer.getInteger(text.replaceAll("baotri_", ""));
+            if (text.startsWith("baotri_")) {
+                // "baotri_<phút>"; Integer.getInteger read a system property and always gave null
                 try {
-                    Maintenance.gI().start(giay * 60);
-                } catch (Exception e) {
+                    int phut = Integer.parseInt(text.substring("baotri_".length()).trim());
+                    Maintenance.gI().start(phut * 60);
+                } catch (NumberFormatException e) {
+                    sendThongBao(player, "Cú pháp: baotri_<số phút>");
                 }
                 return;
             } else if (text.startsWith("danhhieu ")) {

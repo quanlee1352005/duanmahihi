@@ -279,7 +279,6 @@ public class Session {
         if (!isSetClientType || logging || loginSuccess) {
             return;
         }
-        logging = true;
         AntiLogin al = ANTILOGIN.get(this.ipAddress);
         if (al == null) {
             al = new AntiLogin();
@@ -298,6 +297,9 @@ public class Session {
             return;
         } else {
             Player player = null;
+            // only mark as logging once the request really goes to the login server,
+            // otherwise a refused attempt (AntiLogin, server full) blocks every retry
+            logging = true;
             try {
                 long st = System.currentTimeMillis();
                 this.uu = username;

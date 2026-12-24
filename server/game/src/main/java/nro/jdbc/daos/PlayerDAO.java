@@ -338,7 +338,7 @@ public class PlayerDAO {
             Log.error(PlayerDAO.class, e, "Lỗi tạo player mới");
         } finally {
             try {
-                ps.close();
+                if (ps != null) ps.close();
             } catch (Exception e) {
             }
         }
@@ -987,7 +987,7 @@ public class PlayerDAO {
                     } finally {
                         try {
                             if (ps != null) {
-                                ps.close();
+                                if (ps != null) ps.close();
                             }
                         } catch (SQLException e) {
                             e.printStackTrace();
@@ -1014,7 +1014,7 @@ public class PlayerDAO {
         } catch (Exception e) {
         } finally {
             try {
-                ps.close();
+                if (ps != null) ps.close();
             } catch (Exception e) {
             }
         }
@@ -1030,7 +1030,7 @@ public class PlayerDAO {
         } catch (Exception e) {
         } finally {
             try {
-                ps.close();
+                if (ps != null) ps.close();
             } catch (Exception e) {
             }
         }
@@ -1050,7 +1050,7 @@ public class PlayerDAO {
         } catch (Exception e) {
         } finally {
             try {
-                ps.close();
+                if (ps != null) ps.close();
             } catch (Exception e) {
             }
         }
@@ -1071,7 +1071,7 @@ public class PlayerDAO {
             e.printStackTrace();
         } finally {
             try {
-                ps.close();
+                if (ps != null) ps.close();
                 rs.close();
             } catch (SQLException ex) {
                 java.util.logging.Logger.getLogger(AccountDAO.class.getName()).log(Level.SEVERE, null, ex);
@@ -1091,7 +1091,7 @@ public class PlayerDAO {
             Log.error(PlayerDAO.class, e, "Lỗi update ruby " + player.name);
         } finally {
             try {
-                ps.close();
+                if (ps != null) ps.close();
             } catch (SQLException ex) {
                 java.util.logging.Logger.getLogger(PlayerDAO.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -1109,7 +1109,7 @@ public class PlayerDAO {
             Log.error(PlayerDAO.class, e, "Lỗi update thỏi vàng " + player.name);
         } finally {
             try {
-                ps.close();
+                if (ps != null) ps.close();
             } catch (SQLException ex) {
                 java.util.logging.Logger.getLogger(PlayerDAO.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -1126,7 +1126,7 @@ public class PlayerDAO {
             Log.error(PlayerDAO.class, e, "Lỗi update mở thành viên " + player.name);
         } finally {
             try {
-                ps.close();
+                if (ps != null) ps.close();
             } catch (SQLException ex) {
                 java.util.logging.Logger.getLogger(PlayerDAO.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -1144,7 +1144,7 @@ public class PlayerDAO {
             Log.error(PlayerDAO.class, e, "Lỗi update thỏi vàng " + player.name);
         } finally {
             try {
-                ps.close();
+                if (ps != null) ps.close();
             } catch (SQLException ex) {
                 java.util.logging.Logger.getLogger(PlayerDAO.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -1162,7 +1162,7 @@ public class PlayerDAO {
             Log.error(PlayerDAO.class, e, "Lỗi update vnd " + player.name);
         } finally {
             try {
-                ps.close();
+                if (ps != null) ps.close();
             } catch (SQLException ex) {
                 java.util.logging.Logger.getLogger(PlayerDAO.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -1188,7 +1188,7 @@ public class PlayerDAO {
             Log.error(PlayerDAO.class, e, "Lỗi update thỏi vàng " + player.name);
         } finally {
             try {
-                ps.close();
+                if (ps != null) ps.close();
             } catch (Exception e) {
             }
         }
@@ -1219,7 +1219,7 @@ public class PlayerDAO {
             Log.error(PlayerDAO.class, e, "Lỗi update phần thưởng " + player.name);
         } finally {
             try {
-                ps.close();
+                if (ps != null) ps.close();
             } catch (Exception e) {
             }
         }
@@ -1260,12 +1260,12 @@ public class PlayerDAO {
                 ps.setString(1, itemsBag);
                 ps.setInt(2, (int) player.id);
                 ps.executeUpdate();
-                ps.close();
+                if (ps != null) ps.close();
             } catch (Exception e) {
                 Log.error(PlayerDAO.class, e, "Lỗi save bag player " + player.name);
             } finally {
                 try {
-                    ps.close();
+                    if (ps != null) ps.close();
                 } catch (SQLException ex) {
                     java.util.logging.Logger.getLogger(PlayerDAO.class.getName()).log(Level.SEVERE, null, ex);
                 }
