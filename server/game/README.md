@@ -13,7 +13,7 @@ Server chính, chạy bằng Java 17. Client kết nối vào cổng **14445**. 
 | `resources/config/game.properties` | Bật/tắt siêu thị, hành tinh ngục tù |
 | `resources/map/` | Dữ liệu tile của 176 map, đặt tên theo id map |
 | `resources/normal/` | Ảnh và dữ liệu gửi cho client, chia theo zoom 1-4: `image/`, `data/`, `effect_data/`, `monster_data/`, `ibn.json` (khoảng 57.700 file) |
-| `resources/KhanhDTK/` | Dữ liệu riêng của bản server này: `img_by_name/`, `effdata/`, `mob/`, `map/` (vật trang trí map), `reward.data`, `menunpc.txt`, `update_data/` |
+| `resources/khanhdtk/` | Dữ liệu riêng của bản server này: `img_by_name/`, `effdata/`, `mob/`, `map/` (vật trang trí map), `reward.data`, `menunpc.txt`, `update_data/` |
 | `resources/bg_data/` | Dữ liệu nền map |
 | `Eff/` | Hiệu ứng skill: `effect/x1..x4`, `effdata/x1..x4` |
 | `mob/` | Dữ liệu quái theo zoom (`mob/x1..x4`) |
