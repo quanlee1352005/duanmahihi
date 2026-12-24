@@ -73,6 +73,10 @@ public class NotiManager {
     }
 
     public void sendAlert(Player player) {
+        // empty `alert` table = no login popup
+        if (alert == null || alert.content == null || alert.content.isEmpty()) {
+            return;
+        }
         Service.getInstance().sendThongBaoFromAdmin(player, alert.content);
     }
 

@@ -169,9 +169,6 @@ CREATE TABLE `alert` (
 -- Dumping data for table `alert`
 --
 
-INSERT INTO `alert` (`content`) VALUES
-('Máy chủ đang được YTB KhanhDTK phát triển hoàn thiện. Sẽ có các lỗi xảy ra không mong muốn, trải nghiệm và gửi lỗi về cho YTB KhanhDTK để sớm được khắc phục.');
-
 -- --------------------------------------------------------
 
 --

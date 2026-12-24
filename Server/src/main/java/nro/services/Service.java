@@ -445,17 +445,24 @@ public class Service {
     // }
     public void regisAccount(Session session, Message _msg) {
         try {
-            _msg.reader().readUTF();
-            _msg.reader().readUTF();
-            _msg.reader().readUTF();
-            _msg.reader().readUTF();
-            _msg.reader().readUTF();
-            _msg.reader().readUTF();
-            _msg.reader().readUTF();
-            String user = _msg.reader().readUTF();
-            ;
-            String pass = _msg.reader().readUTF();
-            ;
+            // Client may send fewer fields than the 9-string layout; read what is there instead of hitting EOF.
+            java.util.List<String> fields = new java.util.ArrayList<>();
+            java.io.DataInputStream in = _msg.reader();
+            try {
+                while (in.available() > 0) {
+                    fields.add(in.readUTF());
+                }
+            } catch (java.io.IOException e) {
+                // trailing bytes that are not a full UTF string
+            }
+            if (fields.size() < 9) {
+                System.err.println("regisAccount: unexpected payload, " + fields.size() + " strings, first="
+                        + (fields.isEmpty() ? "-" : fields.get(0)));
+                sendThongBaoOK(session, "Dữ liệu đăng ký không hợp lệ");
+                return;
+            }
+            String user = fields.get(7);
+            String pass = fields.get(8);
             if (!(user.length() >= 4 && user.length() <= 18)) {
                 sendThongBaoOK(session, "Tài khoản phải có độ dài 4-18 ký tự");
                 return;
@@ -464,21 +471,18 @@ public class Service {
                 sendThongBaoOK(session, "Mật khẩu phải có độ dài 5-18 ký tự");
                 return;
             }
-            Connection connection = null;
-            PreparedStatement preparedStatement = null;
-            ResultSet resultSet = null;
-            try {
-                connection = DBService.gI().getConnectionForGame();
-                String sql = "SELECT * FROM `account` WHERE username = ?";
-                preparedStatement = connection.prepareStatement(sql);
+            try (Connection connection = DBService.gI().getConnectionForGame();
+                    PreparedStatement preparedStatement = connection
+                            .prepareStatement("SELECT id FROM `account` WHERE username = ?")) {
                 preparedStatement.setString(1, user);
-                resultSet = preparedStatement.executeQuery();
-                if (resultSet.first()) {
-                    sendThongBaoOK(session, "Tài khoản đã tồn tại");
-                } else {
-                    Connection con = DBService.gI().getConnectionForGame();
-                    PreparedStatement ps = con
-                            .prepareStatement("INSERT INTO account (username, password) VALUES (?, ?)");
+                try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                    if (resultSet.next()) {
+                        sendThongBaoOK(session, "Tài khoản đã tồn tại");
+                        return;
+                    }
+                }
+                try (PreparedStatement ps = connection
+                        .prepareStatement("INSERT INTO account (username, password) VALUES (?, ?)")) {
                     ps.setString(1, user);
                     ps.setString(2, pass);
                     ps.executeUpdate();
