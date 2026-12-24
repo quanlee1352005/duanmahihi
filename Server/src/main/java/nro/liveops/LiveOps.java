@@ -17,6 +17,9 @@ public final class LiveOps {
     /** HMAC-SHA256 key for admin API requests; must match GAME_ADMIN_SECRET on the dashboard. */
     public static String adminSecret = "";
 
+    /** EXP rate from server.properties, captured when the admin API starts; scheduled events restore it. */
+    public static int baseExpRate = 1;
+
     private LiveOps() {
     }
 
