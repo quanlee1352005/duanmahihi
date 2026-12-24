@@ -46,6 +46,8 @@ public class PlayBot {
     String taskName = "";
     List<Sub> subs = new ArrayList<>();
     String lastMenu = "", lastNotice = "";
+    List<String> lastMenuOpts = new ArrayList<>();
+    int menuSeq; // bumped on every menu (cmd 32) so callers can tell a new one arrived
     boolean wantCreateChar, inGame, dead;
     int hits, kills, drops, picks, deaths;
     long ruby = -1;
@@ -145,6 +147,8 @@ public class PlayBot {
                 List<String> opts = new ArrayList<>();
                 for (int i = 0; i < n; i++) opts.add(d.readUTF());
                 lastMenu = npc + ":" + say;
+                lastMenuOpts = opts;
+                menuSeq++;
                 log("MENU npc " + npc + ": " + say.replace('\n', ' ') + " " + opts);
             }
             case 68 -> {
@@ -528,6 +532,80 @@ public class PlayBot {
         pump(1000);
     }
 
+    /** Visit every map reachable by waypoint; open each NPC and try every menu option two levels deep. */
+    final boolean teleport = Boolean.getBoolean("bot.teleport"); // admin account: chat m<mapId>
+
+    boolean reach(int target) throws IOException {
+        if (!teleport) return gotoMap(target);
+        if (mapId == target) return true;
+        send(44, o -> o.writeUTF("m" + target));
+        pump(1500);
+        return mapId == target;
+    }
+
+    void crawl(int minutes) throws IOException {
+        long end = System.currentTimeMillis() + minutes * 60_000L;
+        Set<Integer> done = new HashSet<>();
+        int actions = 0;
+        while (System.currentTimeMillis() < end) {
+            Integer next = null;
+            int best = Integer.MAX_VALUE;
+            for (int m : new TreeSet<>(graph.keySet())) {
+                if (done.contains(m)) continue;
+                if (teleport) { next = m; break; }
+                List<Integer> p = bfs(mapId, m);
+                if (p != null && p.size() < best) { best = p.size(); next = m; }
+            }
+            if (next == null) break;
+            done.add(next);
+            if (!reach(next)) { log("CRAWL skip map " + next + ": " + lastNotice); continue; }
+            int here = mapId;
+            log("CRAWL map " + here + " '" + mapName + "' npcs=" + npcs.size() + " mobs=" + mobs.size());
+            for (Npc n : new ArrayList<>(npcs)) {
+                if (System.currentTimeMillis() > end) break;
+                actions += crawlNpc(n.temp, here);
+                if (mapId != here && !reach(here)) break;
+            }
+            if (mapId == here && !mobs.isEmpty()) { log("ACTION map " + here + " fight"); fightAndLoot(-1, 4000); actions++; }
+            if (dead) { send(-15, null); pump(3000); dead = false; talk(4, 0); eatPea(); }
+        }
+        log("CRAWL done: maps=" + done.size() + " actions=" + actions);
+    }
+
+    int crawlNpc(int npc, int here) throws IOException {
+        int actions = 0;
+        int seq = menuSeq;
+        log("ACTION map " + here + " npc " + npc + " open");
+        talk(npc, null);
+        actions++;
+        if (menuSeq == seq) return actions; // no menu (shop, box, or too far)
+        List<String> top = new ArrayList<>(lastMenuOpts);
+        for (int i = 0; i < Math.min(top.size(), 8); i++) {
+            if (mapId != here && !reach(here)) return actions;
+            int a = i;
+            talk(npc, null);
+            int seq2 = menuSeq;
+            log("ACTION map " + here + " npc " + npc + " select " + i + " '" + top.get(i).replace('\n', ' ') + "'");
+            send(32, o -> { o.writeShort(npc); o.writeByte(a); });
+            pump(700);
+            actions++;
+            if (menuSeq == seq2 || mapId != here) continue;
+            List<String> sub = new ArrayList<>(lastMenuOpts);
+            for (int j = 0; j < Math.min(sub.size(), 6); j++) {
+                if (mapId != here && !reach(here)) return actions;
+                int b = j;
+                talk(npc, null);
+                send(32, o -> { o.writeShort(npc); o.writeByte(a); });
+                pump(500);
+                log("ACTION map " + here + " npc " + npc + " select " + i + "/" + j + " '" + sub.get(j).replace('\n', ' ') + "'");
+                send(32, o -> { o.writeShort(npc); o.writeByte(b); });
+                pump(600);
+                actions++;
+            }
+        }
+        return actions;
+    }
+
     int mobTempFromName(String step) {
         int best = -1, len = 0;
         for (var e : mobNames.entrySet()) {
@@ -589,6 +667,10 @@ public class PlayBot {
         }
         if (minutes == 0) {
             exploitChecks();
+            return;
+        }
+        if (minutes == -2) {
+            crawl(Integer.getInteger("bot.crawlMinutes", 15));
             return;
         }
         if (minutes < 0) { // admin regression: list bosses, then teleport via -91
