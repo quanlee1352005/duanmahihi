@@ -891,6 +891,10 @@ public class UseItem {
                     .filter(boss -> boss != null && !BossFactory.isYar((byte) boss.id))
                     .count();
             msg.writer().writeByte((int) aliveBossCount);
+            player.iDMark.setTypeChangeMap(ConstMap.CHANGE_BOSS);
+            player.iDMark.setBossChoices(BossManager.BOSSES_IN_GAME.stream()
+                    .filter(boss -> boss != null && !BossFactory.isYar((byte) boss.id))
+                    .toList());
 
             for (Boss boss : BossManager.BOSSES_IN_GAME) {
                 if (boss == null || BossFactory.isYar((byte) boss.id)) {

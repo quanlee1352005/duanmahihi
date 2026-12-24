@@ -1,6 +1,7 @@
 package nro.server;
 
 import nro.consts.*;
+import java.util.List;
 import nro.data.DataGame;
 import nro.data.ItemData;
 import nro.jdbc.DBService;
@@ -248,6 +249,11 @@ public class Controller {
                             toY = _msg.reader().readShort();
                         } catch (Exception e) {
                         }
+                        // client-sent position: drop moves outside the map instead of storing them
+                        if (player.zone == null || toX < 0 || toY < 0
+                                || toX > player.zone.map.mapWidth || toY > player.zone.map.mapHeight) {
+                            break;
+                        }
                         player.playerTask.achivements.get(ConstAchive.KHINH_CONG_THANH_THAO).count++;
                         PlayerService.gI().playerMove(player, toX, toY);
                     }
@@ -420,16 +426,26 @@ public class Controller {
                             case ConstMap.CHANGE_BLACK_BALL:
                                 BlackBallWar.gI().changeMap(player, _msg.reader().readByte());
                                 break;
-                            default:
-                                Boss boss = BossManager.BOSSES_IN_GAME.get(_msg.reader().readByte());
+                            case ConstMap.CHANGE_BOSS: {
+                                // only from a boss list the server just sent (rada dò boss / admin)
+                                int index = _msg.reader().readByte();
+                                List<Boss> choices = player.iDMark.getBossChoices();
+                                player.iDMark.setTypeChangeMap(0);
+                                player.iDMark.setBossChoices(List.of());
+                                if (index < 0 || index >= choices.size()) {
+                                    break;
+                                }
+                                Boss boss = choices.get(index);
                                 if (boss.zone != null) {
                                     ChangeMapService.gI().changeMap(player, boss.zone.map.mapId, boss.zone.zoneId, boss.location.x, boss.location.y);
-                                    break;
                                 } else {
                                     Service.getInstance().sendThongBao(player, "Boss này chưa xuất hiện hoặc đang chết");
                                     Service.getInstance().sendMoney(player);
-                                    break;
                                 }
+                                break;
+                            }
+                            default:
+                                break;
                         }
                     }
                     break;

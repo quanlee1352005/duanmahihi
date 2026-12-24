@@ -14,6 +14,8 @@ import nro.models.npc.Npc;
 public class IDMark {
 
     private int typeChangeMap; // capsule, ngọc rồng đen...
+    // boss list last sent to this player; -91 may only pick from it
+    private java.util.List<nro.models.boss.Boss> bossChoices = java.util.List.of();
     private int indexMenu; // menu npc
     private int typeInput; // input
     private int shopId; // shop ope
@@ -22,6 +24,14 @@ public class IDMark {
     @Setter
     private short idItemUpToTop;
     public boolean isUseTuiBaoVeNangCap;
+
+    public java.util.List<nro.models.boss.Boss> getBossChoices() {
+        return bossChoices;
+    }
+
+    public void setBossChoices(java.util.List<nro.models.boss.Boss> bossChoices) {
+        this.bossChoices = bossChoices;
+    }
 
     public void setTypeLuckyRound(byte type) {
         this.typeLuckyRound = type;

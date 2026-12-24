@@ -21,6 +21,7 @@ public class ConstMap {
     // type change map
     public static final int CHANGE_CAPSULE = 500;
     public static final int CHANGE_BLACK_BALL = 501;
+    public static final int CHANGE_BOSS = 502;
     public static final int CHECK_BOSS = 502;
 
     public static final int LANG_ARU = 0;

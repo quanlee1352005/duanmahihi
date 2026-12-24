@@ -2,6 +2,7 @@ package nro.services;
 
 import java.io.DataOutputStream;
 import nro.consts.Cmd;
+import nro.consts.ConstMap;
 import nro.consts.ConstNpc;
 import nro.consts.ConstPlayer;
 import nro.data.DataGame;
@@ -219,6 +220,8 @@ public class Service {
             List<Boss> bosses = BossManager.BOSSES_IN_GAME.stream()
                     .filter(boss -> boss != null && boss.name != null)
                     .toList();
+            pl.iDMark.setTypeChangeMap(ConstMap.CHANGE_BOSS);
+            pl.iDMark.setBossChoices(bosses);
 
             msg = new Message(-91);
             msg.writer().writeByte(bosses.size());
@@ -258,6 +261,8 @@ public class Service {
             List<Boss> bosses = BossManager.BOSSES_IN_GAME.stream()
                     .filter(b -> b != null && !BossFactory.isYar((byte) b.id))
                     .toList();
+            player.iDMark.setTypeChangeMap(ConstMap.CHANGE_BOSS);
+            player.iDMark.setBossChoices(bosses);
 
             msg.writer().writeByte(bosses.size());
 
@@ -863,16 +868,12 @@ public class Service {
         if (text.startsWith("ten con la ")) {
             PetService.gI().changeNamePet(player, text.replaceAll("ten con la ", ""));
         }
-        if (text.startsWith("boss")) {
+        if (text.startsWith("boss") && player.isAdmin()) {
             showListBoss1(player);
         }
         if (text.equals("fixlag")) {
             Service.getInstance().player(player);
             Service.getInstance().Send_Caitrang(player);
-        }
-        if (text.equals("nnvquanct") && player.playerTask.taskMain.id <= 31) {
-            TaskService.gI().sendNextTaskMain(player);
-            return;
         }
         if (player.pet != null) {
             if (text.equals("di theo") || text.equals("follow")) {
