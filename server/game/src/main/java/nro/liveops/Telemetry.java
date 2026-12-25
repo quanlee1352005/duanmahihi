@@ -75,6 +75,7 @@ public final class Telemetry {
             return t;
         });
         ticker.scheduleAtFixedRate(this::tick, 0, HEARTBEAT_S, TimeUnit.SECONDS);
+        ErrorReporter.install();
         System.out.println("[liveops] telemetry on, server_id=" + LiveOps.serverId + " -> " + LiveOps.ingestUrl);
     }
 
@@ -83,6 +84,7 @@ public final class Telemetry {
         if (!running) {
             return;
         }
+        ErrorReporter.uninstall();
         running = false;
         ticker.shutdownNow();
         sender.interrupt();
@@ -142,6 +144,13 @@ public final class Telemetry {
                 .put("items_out", items(out)).put("items_in", items(in));
         Session s = me.getSession();
         emit("ITEM_DROP_TRADE", s == null ? null : s.userId, s == null ? null : s.ipAddress, payload);
+    }
+
+    /** SERVER_ERROR, built and throttled by ErrorReporter. */
+    void onError(JSONObject payload) {
+        if (running) {
+            emit("SERVER_ERROR", null, null, payload);
+        }
     }
 
     /** GACHA_ROLL per spin batch: what was paid (tickets first, then currency) and what came out. */
@@ -214,6 +223,7 @@ public final class Telemetry {
 
     private void tick() {
         try {
+            ErrorReporter.flush();
             List<Player> players = Client.gI().getPlayers();
             for (Player p : players) {
                 diffBalance(p);

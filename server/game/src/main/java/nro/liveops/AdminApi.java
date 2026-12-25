@@ -1,5 +1,6 @@
 package nro.liveops;
 
+import nro.utils.Log;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
@@ -139,7 +140,7 @@ public final class AdminApi {
                     send(ex, res.status(), json);
                 }
             } catch (Exception e) {
-                System.err.println("[liveops] admin request " + path + " failed: " + e);
+                Log.error(AdminApi.class, e, "admin request " + path + " failed"); // also reaches the dashboard as SERVER_ERROR
                 send(ex, 500, new JSONObject().put("error", "internal error").toString());
             }
         });
