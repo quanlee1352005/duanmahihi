@@ -15,6 +15,7 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
   - thêm key `login.port`.
   - 156 chỗ `e.printStackTrace()` đổi sang `Log.error(...)`: lỗi giờ vào `log/error.log` và lên dashboard thay vì chỉ in ra console. `Log.error` nhận `Throwable`.
   (`feat/liveops-dashboard-hooks`)
+- Giftcode: nhập mã chạy trong một transaction giữ khóa dòng của mã (`SELECT ... FOR UPDATE`), kiểm tra rồi ghi lượt dùng trước, phát quà sau khi commit. Hai người không còn cùng nhận được một mã dùng 1 lần. Thêm cột `gift_codes.max_uses` (NULL: không giới hạn) để giới hạn tổng lượt dùng của mã dùng chung. DB cũ chạy `db/migrations/2026-12-25-gift-codes-max-uses.sql` (`feat/giftcode-limit`)
 
 ### Build và cấu trúc
 
