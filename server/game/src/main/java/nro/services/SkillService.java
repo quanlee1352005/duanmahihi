@@ -101,7 +101,7 @@ public class SkillService {
                     return false;
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(SkillService.class, e);
         }
         return true;
     }

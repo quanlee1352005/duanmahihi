@@ -941,7 +941,7 @@ public class Manager {
                             ps.addBatch();
                         }
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        Log.error(Manager.class, e);
                     }
                 }
             }
@@ -1117,7 +1117,7 @@ public class Manager {
             }
             dis.close();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Manager.class, e);
         }
         return tileMap;
     }

@@ -1,5 +1,7 @@
 package nro.services.func;
 
+import nro.utils.Log;
+
 import nro.card.Card;
 import nro.card.CardTemplate;
 import nro.card.CollectionBook;
@@ -53,7 +55,7 @@ public class RadaService {
                     break;
             }
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(RadaService.class, ex);
         }
     }
 
@@ -93,7 +95,7 @@ public class RadaService {
             player.sendMessage(mss);
             mss.cleanup();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(RadaService.class, ex);
         }
     }
 
@@ -137,7 +139,7 @@ public class RadaService {
             player.sendMessage(mss);
             mss.cleanup();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(RadaService.class, ex);
         }
     }
 
@@ -171,7 +173,7 @@ public class RadaService {
             player.sendMessage(mss);
             mss.cleanup();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(RadaService.class, ex);
         }
     }
 
@@ -188,7 +190,7 @@ public class RadaService {
             Service.getInstance().sendMessAllPlayerInMap(player, mss);
             mss.cleanup();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(RadaService.class, ex);
         }
     }
 
@@ -203,7 +205,7 @@ public class RadaService {
             pl.sendMessage(message);
             message.cleanup();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(RadaService.class, ex);
         }
     }
 

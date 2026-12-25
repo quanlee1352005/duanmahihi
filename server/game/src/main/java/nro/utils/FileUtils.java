@@ -24,7 +24,7 @@ public class FileUtils {
             bw.flush();
             bw.close();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(FileUtils.class, e);
         }
     }
 

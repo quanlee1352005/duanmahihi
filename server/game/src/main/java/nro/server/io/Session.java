@@ -195,7 +195,7 @@ public class Session {
                 this.pp = null;
                 this.itemsReward = null;
             } catch (Exception e) {
-                e.printStackTrace();
+                Log.error(Session.class, e);
             }
         }
     }
@@ -307,7 +307,7 @@ public class Session {
                 this.pp = password;
                 ServerManager.gI().getLogin().getService().login(Manager.SERVER, this.id, username, password);
             } catch (Exception e) {
-                e.printStackTrace();
+                Log.error(Session.class, e);
                 if (player != null) {
                     player.dispose();
                 }

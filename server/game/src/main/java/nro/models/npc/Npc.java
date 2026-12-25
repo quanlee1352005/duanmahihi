@@ -75,7 +75,7 @@ public abstract class Npc implements IAtionNpc {
             player.sendMessage(msg);
             msg.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Npc.class, e);
         }
     }
 
@@ -140,7 +140,7 @@ public abstract class Npc implements IAtionNpc {
             player.sendMessage(msg);
             msg.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Npc.class, e);
         }
     }
 

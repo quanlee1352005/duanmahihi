@@ -71,7 +71,7 @@ public class MobService {
             hutItem(plKill, items);
         } catch (Exception e) {
             // Logger.logException(MobService.class, e);
-            e.printStackTrace();
+            Log.error(MobService.class, e);
         }
     }
 

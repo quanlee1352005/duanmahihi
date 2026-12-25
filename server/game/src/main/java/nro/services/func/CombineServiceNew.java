@@ -1,5 +1,7 @@
 package nro.services.func;
 
+import nro.utils.Log;
+
 import nro.consts.ConstItem;
 import nro.consts.ConstNpc;
 import nro.lib.RandomCollection;
@@ -3037,7 +3039,7 @@ public class CombineServiceNew {
             player.sendMessage(msg);
             msg.cleanup();
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.error(CombineServiceNew.class, e);
         }
     }
 

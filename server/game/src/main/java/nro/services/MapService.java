@@ -119,7 +119,7 @@ public class MapService {
 //            }
 //        }
 //    } catch (InterruptedException | ExecutionException e) {
-//        e.printStackTrace();
+//        Log.error(MapService.class, e);
 //    } finally {
 //        if (!executorService.isShutdown()) {
 //            executorService.shutdown(); // Đảm bảo luồng được tắt khi xong
@@ -220,7 +220,7 @@ public class MapService {
             }
             dis.close();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(MapService.class, e);
         }
         return tileMap;
     }

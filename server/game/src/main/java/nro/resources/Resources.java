@@ -135,7 +135,7 @@ public class Resources {
                 mss.cleanup();
             }
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(Resources.class, ex);
         }
     }
 
@@ -156,7 +156,7 @@ public class Resources {
             session.sendMessage(mss);
             mss.cleanup();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(Resources.class, ex);
         }
     }
 
@@ -173,7 +173,7 @@ public class Resources {
                 msg.cleanup();
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Resources.class, e);
         }
     }
 
@@ -190,7 +190,7 @@ public class Resources {
                 msg.cleanup();
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Resources.class, e);
         }
     }
 
@@ -207,7 +207,7 @@ public class Resources {
                 ms.cleanup();
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.error(Resources.class, e);
         }
     }
 
@@ -224,7 +224,7 @@ public class Resources {
                 ms.cleanup();
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.error(Resources.class, e);
         }
     }
 
@@ -244,7 +244,7 @@ public class Resources {
     // msg.cleanup();
     // }
     // } catch (Exception e) {
-    // e.printStackTrace();
+    // Log.error(Resources.class, e);
     // }
     // }
     public void sendImageByName(Session session, String imgName) {

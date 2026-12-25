@@ -198,7 +198,7 @@ public class NPoint {
             }
             this.setPointWhenWearClothes();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(NPoint.class, e);
         }
     }
 

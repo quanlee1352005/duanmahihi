@@ -1,5 +1,7 @@
 package nro.manager;
 
+import nro.utils.Log;
+
 import lombok.Getter;
 import nro.jdbc.DBService;
 import nro.models.task.AchivementTemplate;
@@ -39,7 +41,7 @@ public class AchiveManager implements IManager<AchivementTemplate> {
             rs.close();
             ps.close();
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            Log.error(AchiveManager.class, ex);
         }
     }
 

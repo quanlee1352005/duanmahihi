@@ -121,7 +121,7 @@ public class HistoryTransactionDAO {
                     + TimeUtil.getTimeBeforeCurrent(3 * 24 * 60 * 60 * 1000, "yyyy-MM-dd") + "'");
             ps.executeUpdate();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(HistoryTransactionDAO.class, e);
         } finally {
             try {
                 ps.close();

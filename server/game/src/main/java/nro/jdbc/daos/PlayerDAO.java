@@ -983,14 +983,14 @@ public class PlayerDAO {
                             AccountDAO.updateAccoutLogout(player.getSession());
                         }
                     } catch (SQLException e) {
-                        e.printStackTrace();
+                        Log.error(PlayerDAO.class, e);
                     } finally {
                         try {
                             if (ps != null) {
                                 if (ps != null) ps.close();
                             }
                         } catch (SQLException e) {
-                            e.printStackTrace();
+                            Log.error(PlayerDAO.class, e);
                         }
                     }
                 } catch (Exception e) {
@@ -1068,7 +1068,7 @@ public class PlayerDAO {
                 exist = true;
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(PlayerDAO.class, e);
         } finally {
             try {
                 if (ps != null) ps.close();

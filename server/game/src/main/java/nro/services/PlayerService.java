@@ -263,7 +263,7 @@ public class PlayerService {
             PlayerDAO.updatePlayer(player, DBService.gI().getConnectionForLogout());
             return true;
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            Log.error(PlayerService.class, ex);
         }
         return false;
     }
@@ -313,7 +313,7 @@ public class PlayerService {
             Service.getInstance().sendMessAllPlayerInMap(player, msg);
             msg.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(PlayerService.class, e);
         }
     }
 
@@ -343,7 +343,7 @@ public class PlayerService {
             Service.getInstance().sendMessAllPlayerInMap(player, msg);
             msg.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(PlayerService.class, e);
         }
     }
 
@@ -373,7 +373,7 @@ public class PlayerService {
             me.sendMessage(msg);
             msg.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(PlayerService.class, e);
         }
     }
 }

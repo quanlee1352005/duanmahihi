@@ -5,6 +5,8 @@
  */
 package nro.services.func;
 
+import nro.utils.Log;
+
 import nro.models.player.Player;
 import nro.server.io.Message;
 import nro.services.func.lr.LuckyRoundGem;
@@ -63,7 +65,7 @@ public class LuckyRoundService {
                 openCrackBallUI(player, player.iDMark.getTypeLuckyRound());
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.error(LuckyRoundService.class, e);
         }
     }
 }

@@ -1,5 +1,7 @@
 package nro.manager;
 
+import nro.utils.Log;
+
 import nro.jdbc.DBService;
 import nro.models.kigui.KiGuiItem;
 import nro.models.kigui.KiGuiShop;
@@ -55,7 +57,7 @@ public class KiGuiManager {
                 consignmentShop.addItem(item);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(KiGuiManager.class, e);
         }
     }
 
@@ -91,7 +93,7 @@ public class KiGuiManager {
             }
             insertStatement.executeBatch();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(KiGuiManager.class, e);
         }
     }
 }

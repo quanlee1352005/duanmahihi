@@ -1,5 +1,7 @@
 package nro.jdbc.daos;
 
+import nro.utils.Log;
+
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import java.net.InterfaceAddress;
@@ -96,7 +98,7 @@ public class GodGK {
                 // Anti login
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(GodGK.class, e);
         } finally {
             if (rs != null) {
                 try {
@@ -271,7 +273,7 @@ public class GodGK {
                         }
                         player.zone = MapService.gI().getMapCanJoin(player, mapId);
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        Log.error(GodGK.class, e);
                     }
                     dataArray.clear();
 
@@ -370,7 +372,7 @@ public class GodGK {
                         dataObject.clear();
                     } catch (Exception e) {
                         System.out.println("Lỗi hành trang hành trang người chơi");
-                        e.printStackTrace();
+                        Log.error(GodGK.class, e);
                     }
 
                     // data box
@@ -846,7 +848,7 @@ public class GodGK {
                 ps.close();
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.error(GodGK.class, ex);
             session.dataLoadFailed = true;
         }
         return null;

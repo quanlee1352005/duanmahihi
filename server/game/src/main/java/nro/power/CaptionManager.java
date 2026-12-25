@@ -4,6 +4,8 @@
  */
 package nro.power;
 
+import nro.utils.Log;
+
 import nro.jdbc.DBService;
 import nro.models.player.Player;
 import java.sql.PreparedStatement;
@@ -56,7 +58,7 @@ public class CaptionManager {
                 ps.close();
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.error(CaptionManager.class, ex);
         }
     }
 

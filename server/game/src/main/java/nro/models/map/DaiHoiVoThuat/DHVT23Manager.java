@@ -1,5 +1,7 @@
 package nro.models.map.DaiHoiVoThuat;
 
+import nro.utils.Log;
+
 import nro.utils.Util;
 
 import java.util.ArrayList;
@@ -30,7 +32,7 @@ public class DHVT23Manager {
                     try {
                         mc.update();
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        Log.error(DHVT23Manager.class, e);
                     }
                 }
                 list.removeAll(toRemove);

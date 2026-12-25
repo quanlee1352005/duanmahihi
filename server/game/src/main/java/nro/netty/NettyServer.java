@@ -1,3 +1,4 @@
+import nro.utils.Log;
 //package nro.netty;
 //
 //import io.netty.bootstrap.ServerBootstrap;
@@ -30,7 +31,7 @@
 //                serverChannel = bootstrap.bind(Manager.apiPort).sync().channel();
 //                serverChannel.closeFuture().sync();
 //            } catch (InterruptedException e) {
-//                e.printStackTrace();
+//                Log.error(NettyServer.class, e);
 //            } finally {
 //                shutdown();
 //            }
@@ -51,7 +52,7 @@
 //                bossGroupFuture.await();
 //                workerGroupFuture.await();
 //            } catch (InterruptedException e) {
-//                e.printStackTrace();
+//                Log.error(NettyServer.class, e);
 //            }
 //        }
 //    }

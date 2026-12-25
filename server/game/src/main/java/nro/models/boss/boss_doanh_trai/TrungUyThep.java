@@ -1,5 +1,7 @@
 package nro.models.boss.boss_doanh_trai;
 
+import nro.utils.Log;
+
 import nro.models.boss.BossData;
 import nro.models.boss.BossFactory;
 import nro.services.func.ChangeMapService;
@@ -75,7 +77,7 @@ public class TrungUyThep extends BossDoanhTrai {
                 }
             }
         } catch (Exception ex) {
-            // ex.printStackTrace();
+            // Log.error(TrungUyThep.class, ex);
         }
     }
 

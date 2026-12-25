@@ -116,7 +116,7 @@ public class Service {
             this.sendMessAllPlayerInMap(player, me);
             me.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Service.class, e);
         }
     }
 
@@ -138,7 +138,7 @@ public class Service {
             p2.sendMessage(me);
             me.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Service.class, e);
         }
     }
 
@@ -152,7 +152,7 @@ public class Service {
             this.sendMessAllPlayerInMap(player, me);
             me.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Service.class, e);
         }
     }
 
@@ -166,7 +166,7 @@ public class Service {
             this.sendMessAllPlayerInMap(player, me);
             me.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Service.class, e);
         }
     }
 
@@ -189,7 +189,7 @@ public class Service {
             me.cleanup();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Service.class, e);
         }
     }
 
@@ -210,7 +210,7 @@ public class Service {
             me.cleanup();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Service.class, e);
         }
     }
 
@@ -294,7 +294,7 @@ public class Service {
             }
             player.sendMessage(msg);
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Service.class, e);
         } finally {
             if (msg != null) {
                 msg.cleanup();
@@ -494,10 +494,10 @@ public class Service {
                     ps.executeUpdate();
                 }
             } catch (SQLException e) {
-                e.printStackTrace();
+                Log.error(Service.class, e);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Service.class, e);
         }
     }
 
@@ -588,7 +588,7 @@ public class Service {
                     Manager.SHOPS = ShopDAO.getShops(con);
                 } catch (SQLException e) {
                     // TODO Auto-generated catch block
-                    e.printStackTrace();
+                    Log.error(Service.class, e);
                 }
 
             }
@@ -715,7 +715,7 @@ public class Service {
                     sendMessAllPlayer(msg);
                     msg.cleanup();
                 } catch (Exception ex) {
-                    ex.printStackTrace();
+                    Log.error(Service.class, ex);
                 }
             }
 
@@ -744,7 +744,7 @@ public class Service {
                     this.point(player);
                     return;
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    Log.error(Service.class, e);
                 }
             }
             if (text.startsWith("hpgoc")) {
@@ -754,7 +754,7 @@ public class Service {
                     this.point(player);
                     return;
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    Log.error(Service.class, e);
                 }
             }
             if (text.startsWith("mpg")) {
@@ -764,7 +764,7 @@ public class Service {
                     this.point(player);
                     return;
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    Log.error(Service.class, e);
                 }
             }
             if (text.startsWith("defg")) {
@@ -774,7 +774,7 @@ public class Service {
                     this.point(player);
                     return;
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    Log.error(Service.class, e);
                 }
             }
             if (text.startsWith("crg")) {
@@ -784,7 +784,7 @@ public class Service {
                     this.point(player);
                     return;
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    Log.error(Service.class, e);
                 }
             }
             //// MENU ADMIN
@@ -833,7 +833,7 @@ public class Service {
                     addSMTN(player.pet, (byte) 2, power, false);
                     return;
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    Log.error(Service.class, e);
                 }
             } else if (text.equals("nnv") && player.playerTask.taskMain.id <= 31) {
                 TaskService.gI().sendNextTaskMain(player);
@@ -1790,7 +1790,7 @@ public class Service {
             me.sendMessage(msg);
             msg.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Service.class, e);
         }
     }
 
@@ -1901,7 +1901,7 @@ public class Service {
 
             sendMessAllPlayerInMap(zone, msg);
         } catch (Exception e) {
-            e.printStackTrace(); // In lỗi để biết lý do
+            Log.error(Service.class, e); // In lỗi để biết lý do
         } finally {
             if (msg != null) {
                 msg.cleanup(); // Dọn dẹp tài nguyên
@@ -2246,7 +2246,7 @@ public class Service {
             }
             m.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Service.class, e);
         } finally {
             if (m != null) {
                 m.cleanup();
@@ -2260,7 +2260,7 @@ public class Service {
             m = new Message(52);
 
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Service.class, e);
         } finally {
             if (m != null) {
                 m.cleanup();
@@ -2355,7 +2355,7 @@ public class Service {
             player.sendMessage(msg);
             msg.cleanup();
         } catch (IOException e) {
-            // e.printStackTrace();
+            // Log.error(Service.class, e);
         }
     }
 
@@ -2385,7 +2385,7 @@ public class Service {
             player.sendMessage(msg);
             msg.cleanup();
         } catch (IOException e) {
-            // e.printStackTrace();
+            // Log.error(Service.class, e);
         }
     }
 
@@ -2448,7 +2448,7 @@ public class Service {
                     long giây = timeDifferenceInMillis / 1000;
                     msg.writer().writeUTF(Util.convertSecondsToTime2(giây));
                 } catch (ParseException e) {
-                    e.printStackTrace();
+                    Log.error(Service.class, e);
                 }
                 msg.writer().writeUTF("...");
             }
@@ -2497,7 +2497,7 @@ public class Service {
             player.sendMessage(msg);
             msg.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Service.class, e);
         }
     }
 
