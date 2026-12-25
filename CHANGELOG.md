@@ -6,6 +6,14 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
 
 ## Chưa phát hành
 
+### Tính năng
+
+- Hook cho LiveOps dashboard (`nro.liveops`), **tắt mặc định**, chỉ bật khi điền các key `liveops.*` trong `server.properties`:
+  - telemetry gửi theo lô về dashboard: đăng nhập/đăng xuất, giao dịch, biến động vàng/ngọc/hồng ngọc (so mỗi 10 giây), vòng quay may mắn (đã trả gì, nhận gì), nhặt đồ rơi và vứt đồ, lỗi server (mọi log ERROR của log4j và exception không ai bắt, gom theo loại, mỗi loại tối đa 1 lần mỗi 10 giây), heartbeat;
+  - Admin API chỉ nghe `127.0.0.1`, ký HMAC, chống gửi lặp theo `request_id`: khóa/mở tài khoản (kick nếu đang online), danh sách online, phát quà vào hành trang người đang online, đặt tỉ lệ EXP, thông báo toàn server;
+  - thêm key `login.port`.
+  (`feat/liveops-dashboard-hooks`)
+
 ### Sửa lỗi
 
 - **B23**: các `getConnectionFor...()` trả về connection dùng chung, nhưng hàng chục chỗ bọc nó trong try-with-resources nên đóng luôn connection mà luồng khác đang dùng. Giờ các hàm này trả về proxy bỏ qua `close()`, connection thật được mở lại khi hỏng. Gộp 9 hàm trùng lặp thành `DBService.shared(slot)` (`fix/shared-connection-close`).

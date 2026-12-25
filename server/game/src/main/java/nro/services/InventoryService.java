@@ -1,6 +1,7 @@
 package nro.services;
 
 import nro.consts.ConstItem;
+import nro.liveops.Telemetry;
 import nro.manager.PetFollowManager;
 import nro.models.item.Item;
 import nro.models.item.ItemOption;
@@ -335,6 +336,9 @@ public class InventoryService {
             return;
         } else {
             Service.getInstance().point(player);
+            if (where == 0 || itemThrow.template.id != 457) { // 457 is refused above and stays in the bag
+                Telemetry.gI().onItem(player, "DISCARD", itemThrow, player.zone == null ? -1 : player.zone.map.mapId);
+            }
         }
 
         // ItemMap itemMap = new ItemMap(player.map, itemThrow.template.id,

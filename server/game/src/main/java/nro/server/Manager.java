@@ -984,6 +984,15 @@ public class Manager {
         } else {
             loginHost = "127.0.0.1";
         }
+        if (properties.containsKey("login.port")) {
+            loginPort = Integer.parseInt(properties.getProperty("login.port").trim());
+        }
+        // LiveOps dashboard hooks; empty or missing keys leave them off.
+        nro.liveops.LiveOps.serverId = properties.getProperty("liveops.server_id", nro.liveops.LiveOps.serverId).trim();
+        nro.liveops.LiveOps.ingestUrl = properties.getProperty("liveops.ingest_url", "").trim();
+        nro.liveops.LiveOps.ingestKey = properties.getProperty("liveops.ingest_key", "").trim();
+        nro.liveops.LiveOps.adminPort = Integer.parseInt(properties.getProperty("liveops.admin_port", "0").trim());
+        nro.liveops.LiveOps.adminSecret = properties.getProperty("liveops.admin_secret", "").trim();
         if (properties.containsKey("update.timelogin")) {
             ServerManager.updateTimeLogin = Boolean.parseBoolean(properties.getProperty("update.timelogin"));
         }

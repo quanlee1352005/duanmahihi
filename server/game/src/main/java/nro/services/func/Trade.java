@@ -362,6 +362,7 @@ public class Trade {
                     HistoryTransactionDAO.insert(player1, player2, goldTrade1, goldTrade2, itemsTrade1, itemsTrade2,
                             bag1Before, bag2Before, this.player1.inventory.itemsBag, this.player2.inventory.itemsBag,
                             gold1Before, gold2Before, this.player1.inventory.gold, this.player2.inventory.gold);
+                    nro.liveops.Telemetry.gI().onTrade(player1, player2, goldTrade1, goldTrade2, itemsTrade1, itemsTrade2);
                     PreparedStatement ps = null;
                     ResultSet rs = null;
                     try (Connection con = DBService.gI().getConnectionForSaveHistory();) {

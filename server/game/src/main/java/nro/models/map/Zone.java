@@ -3,6 +3,7 @@ package nro.models.map;
 import lombok.Getter;
 import lombok.Setter;
 import nro.consts.ConstMap;
+import nro.liveops.Telemetry;
 import nro.consts.ConstMob;
 import nro.consts.ConstTask;
 import nro.models.boss.Boss;
@@ -411,6 +412,10 @@ public class Zone {
             }
 
             sendPickupMessage(player, itemMap, item, itemMapId);
+            // Gold/gem/ruby pickups (types 9, 10, 34) already show up as CURRENCY_CHANGE.
+            if (item.template.type != 9 && item.template.type != 10 && item.template.type != 34) {
+                Telemetry.gI().onItem(player, "PICKUP", item, this.map.mapId);
+            }
 
             // Xoá item khỏi bản đồ nếu không nằm trong vùng đặc biệt
             int mapID = this.map.mapId;
