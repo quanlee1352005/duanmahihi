@@ -6,7 +6,8 @@
 #
 # Needs: JDK 17, Maven, a MySQL/MariaDB with db/ngocrong.sql imported.
 # Env:   JAVA (default java), MVN (default mvn), MYSQL (default "mysql -uroot"),
-#        DB (default channro), SKIP_BUILD=1, QUEST_MINUTES (default 5)
+#        DB (default channro), SKIP_BUILD=1, QUEST_MINUTES (default 5),
+#        LOGIN_PORT (default 3105; set another one when 3105 is used by something else)
 #        DEEP=1 adds: map/NPC crawl (normal + admin teleport), login edge cases,
 #        LOAD_BOTS parallel players (default 5, server.maxperip is 5), save check.
 #        CRAWL_MINUTES (default 25) bounds the admin crawl.
@@ -19,6 +20,7 @@ MVN="${MVN:-mvn}"
 MYSQL="${MYSQL:-mysql -uroot}"
 DB="${DB:-channro}"
 QUEST_MINUTES="${QUEST_MINUTES:-5}"
+LOGIN_PORT="${LOGIN_PORT:-3105}"
 out="$root/target/test-run"
 rm -rf "$out" # no stale logs/reports from an earlier run
 mkdir -p "$out"
@@ -66,12 +68,11 @@ err_log=server/game/log/error.log
 mkdir -p server/game/log && touch "$err_log"
 err0=$(grep -c ERROR "$err_log")
 
-if ! port_open 3105; then
-  (cd server/login && exec "$JAVA" -Dfile.encoding=UTF-8 -jar target/login-server.jar < /dev/null > "$out/login.out" 2>&1) &
-  pids+=($!)
-  wait_port 3105 || { echo "FAIL: login server did not start (see $out/login.out)"; exit 1; }
-fi
-(cd server/game && exec "$JAVA" -Xmx2g -Dfile.encoding=UTF-8 -jar target/game-server.jar < /dev/null > "$out/game.out" 2>&1) &
+port_open "$LOGIN_PORT" && { echo "FAIL: port $LOGIN_PORT already in use; stop that program or set LOGIN_PORT"; exit 1; }
+(cd server/login && exec "$JAVA" -Dfile.encoding=UTF-8 -Dserver.port="$LOGIN_PORT" -jar target/login-server.jar < /dev/null > "$out/login.out" 2>&1) &
+pids+=($!)
+wait_port "$LOGIN_PORT" || { echo "FAIL: login server did not start (see $out/login.out)"; exit 1; }
+(cd server/game && exec "$JAVA" -Xmx2g -Dfile.encoding=UTF-8 -Dlogin.port="$LOGIN_PORT" -jar target/game-server.jar < /dev/null > "$out/game.out" 2>&1) &
 pids+=($!)
 wait_port 14445 || { echo "FAIL: game server did not start (see $out/game.out)"; exit 1; }
 sleep 5

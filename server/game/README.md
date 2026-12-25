@@ -51,4 +51,5 @@ Server đọc mọi đường dẫn trên **tương đối theo thư mục chạ
 | `server.maxplayer`, `server.maxperip` | Giới hạn người chơi tổng và mỗi IP |
 | `server.expserver` | Hệ số kinh nghiệm |
 | `server.event` | Sự kiện đang chạy: 1 Halloween, 2 20/11, 3 Noel, 4 Tết, 5 8/3 |
+| `login.host`, `login.port` | Địa chỉ login server, mặc định `127.0.0.1:3105`. Ghi đè cổng khi chạy: `-Dlogin.port=3106` |
 | `api.port`, `api.key` | Cho HTTP API admin (hiện chưa dùng) |

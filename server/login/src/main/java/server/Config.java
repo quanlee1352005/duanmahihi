@@ -30,7 +30,8 @@ public class Config {
             props.load(new InputStreamReader((InputStream) input, StandardCharsets.UTF_8));
             props.forEach((BiConsumer<? super Object, ? super Object>) ((BiConsumer<Object, Object>) (t,
                     u) -> System.out.println(String.format("Config - %s: %s", t, u))));
-            this.listen = Short.parseShort(props.getProperty("server.port"));
+            // -Dserver.port=... wins over server.ini, e.g. for tests when 3105 is taken
+            this.listen = Short.parseShort(System.getProperty("server.port", props.getProperty("server.port")).trim());
             this.driver = props.getProperty("db.driver");
             this.username = props.getProperty("db.user");
             this.password = props.getProperty("db.password");
