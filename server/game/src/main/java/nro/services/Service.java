@@ -1,5 +1,7 @@
 package nro.services;
 
+import nro.liveops.Telemetry;
+
 import java.io.DataOutputStream;
 import nro.consts.Cmd;
 import nro.consts.ConstMap;
@@ -1666,6 +1668,7 @@ public class Service {
         if (pl.inventory.getGem() >= 5) {
             if (pl.isAdmin() || Util.canDoWithTime(pl.lastTimeChatGlobal, 180000)) {
                 if (pl.isAdmin() || pl.nPoint.power > 2000000000) {
+                    Telemetry.money(pl, "chat_global");
                     pl.inventory.subGem(5);
                     sendMoney(pl);
                     pl.lastTimeChatGlobal = System.currentTimeMillis();

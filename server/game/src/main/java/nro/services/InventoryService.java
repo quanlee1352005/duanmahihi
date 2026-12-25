@@ -101,9 +101,11 @@ public class InventoryService {
             case 9:
                 if (player.inventory.gold + item.quantity <= player.inventory.getGoldLimit()) {
                     if (player.playerIntrinsic.intrinsic.id == 23) {
+                        Telemetry.money(player, "currency_item");
                         player.inventory.gold += player.nPoint.calPercent(item.quantity,
                                 player.playerIntrinsic.intrinsic.param1);
                     } else {
+                        Telemetry.money(player, "currency_item");
                         player.inventory.gold += item.quantity;
                     }
                     Service.getInstance().sendMoney(player);
@@ -113,10 +115,12 @@ public class InventoryService {
                     return false;
                 }
             case 10:
+                Telemetry.money(player, "currency_item");
                 player.inventory.gem += item.quantity;
                 Service.getInstance().sendMoney(player);
                 return true;
             case 34:
+                Telemetry.money(player, "currency_item");
                 player.inventory.ruby += item.quantity;
                 Service.getInstance().sendMoney(player);
                 return true;

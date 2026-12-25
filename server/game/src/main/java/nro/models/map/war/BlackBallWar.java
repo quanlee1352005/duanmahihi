@@ -1,5 +1,7 @@
 package nro.models.map.war;
 
+import nro.liveops.Telemetry;
+
 import nro.models.item.Item;
 import nro.models.map.ItemMap;
 import nro.models.map.Map;
@@ -282,6 +284,7 @@ public class BlackBallWar {
             case X7 -> cost = COST_X7;
         }
         if (player.inventory.gold >= cost) {
+            Telemetry.money(player, "black_ball_war");
             player.inventory.gold -= cost;
             Service.getInstance().sendMoney(player);
             player.effectSkin.lastTimeXHPKI = System.currentTimeMillis();

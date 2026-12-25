@@ -1,5 +1,7 @@
 package nro.services.func;
 
+import nro.liveops.Telemetry;
+
 import nro.consts.ConstNpc;
 import nro.models.map.Zone;
 import nro.models.player.Player;
@@ -211,6 +213,7 @@ public class PVPServcice implements Runnable {
 
     public void acceptRevenge(Player pl) {
         if (pl.inventory.getRuby() > 10) {
+            Telemetry.money(pl, "pvp");
             pl.inventory.subRuby(10);
             PlayerService.gI().sendInfoHpMpMoney(pl);
             Player enemy = PLAYER_VS_PLAYER.get(pl);

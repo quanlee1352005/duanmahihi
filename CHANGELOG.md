@@ -16,6 +16,7 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
   - 156 chỗ `e.printStackTrace()` đổi sang `Log.error(...)`: lỗi giờ vào `log/error.log` và lên dashboard thay vì chỉ in ra console. `Log.error` nhận `Throwable`.
   (`feat/liveops-dashboard-hooks`)
 - Giftcode: nhập mã chạy trong một transaction giữ khóa dòng của mã (`SELECT ... FOR UPDATE`), kiểm tra rồi ghi lượt dùng trước, phát quà sau khi commit. Hai người không còn cùng nhận được một mã dùng 1 lần. Thêm cột `gift_codes.max_uses` (NULL: không giới hạn) để giới hạn tổng lượt dùng của mã dùng chung. DB cũ chạy `db/migrations/2026-12-25-gift-codes-max-uses.sql` (`feat/giftcode-limit`)
+- LiveOps telemetry: `CURRENCY_CHANGE` có thêm `sources`, cho biết cái gì đã đổi vàng/ngọc/hồng ngọc trong 10 giây đó (cửa hàng, giao dịch, ghép đồ, giftcode, quà từ dashboard...). 95 chỗ đổi tiền gọi `Telemetry.money(player, "<nguồn>")` ngay trước khi đổi; chỗ không đánh dấu thì báo `unknown` (`feat/currency-source`)
 
 ### Build và cấu trúc
 

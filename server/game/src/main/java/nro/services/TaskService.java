@@ -1,5 +1,7 @@
 package nro.services;
 
+import nro.liveops.Telemetry;
+
 import nro.consts.*;
 import nro.models.boss.Boss;
 import nro.models.boss.BossFactory;
@@ -3084,6 +3086,7 @@ public class TaskService {
                 InventoryService.gI().sendItemBags(player);
                 Service.getInstance().sendThongBao(player,
                         "Bạn nhận được " + selectedItem.template.name);
+                Telemetry.money(player, "task");
                 player.inventory.addGold(goldReward);
                 Service.getInstance().sendMoney(player);
                 Service.getInstance().sendThongBao(player, "Bạn nhận được "
@@ -3273,6 +3276,7 @@ public class TaskService {
         Achivement achivement = player.playerTask.achivements.get(id);
         // claim once: without isReceive the same reward could be taken again and again
         if (achivement.isFinish() && !achivement.isReceive()) {
+            Telemetry.money(player, "task");
             player.inventory.ruby += achivement.getMoney();
             Service.getInstance().sendMoney(player);
             achivement.setReceive(true);

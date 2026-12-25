@@ -1,5 +1,7 @@
 package nro.models.pvp;
 
+import nro.liveops.Telemetry;
+
 import nro.consts.ConstPlayer;
 import nro.models.player.Player;
 import nro.services.PlayerService;
@@ -26,7 +28,9 @@ public class ChallengePVP extends PVP {
     public void start() {
         super.start();
         this.totalGold += ((long) gold * 90 / 100) * 2;
+        Telemetry.money(this.player1, "pvp_challenge");
         this.player1.inventory.gold -= gold;
+        Telemetry.money(this.player2, "pvp_challenge");
         this.player2.inventory.gold -= gold;
         Service.getInstance().sendMoney(player1);
         Service.getInstance().sendMoney(player2);
@@ -52,6 +56,7 @@ public class ChallengePVP extends PVP {
 
     @Override
     public void reward(Player plWin) {
+        Telemetry.money(plWin, "pvp_challenge");
         plWin.inventory.addGold(this.totalGold);
         Service.getInstance().sendMoney(plWin);
     }

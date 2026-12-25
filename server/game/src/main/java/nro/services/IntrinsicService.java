@@ -1,5 +1,7 @@
 package nro.services;
 
+import nro.liveops.Telemetry;
+
 import nro.consts.ConstNpc;
 import nro.models.intrinsic.Intrinsic;
 import nro.models.player.Player;
@@ -135,6 +137,7 @@ public class IntrinsicService {
         if (player.nPoint.power >= 10000000000L) {
             int gem = 500;
             if (player.inventory.getGem() >= 500) {
+                Telemetry.money(player, "intrinsic");
                 player.inventory.subGem(gem);
                 PlayerService.gI().sendInfoHpMpMoney(player);
                 changeIntrinsic(player);

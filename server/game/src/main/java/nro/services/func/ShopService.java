@@ -1,5 +1,7 @@
 package nro.services.func;
 
+import nro.liveops.Telemetry;
+
 import java.io.IOException;
 import nro.consts.ConstAchive;
 import nro.consts.ConstItem;
@@ -391,6 +393,7 @@ public class ShopService {
                 int itemExchange = is.itemExchange;
                 if (gold != 0) {
                     if (player.inventory.gold >= gold) {
+                        Telemetry.money(player, "shop");
                         player.inventory.gold -= gold;
                     } else {
                         Service.getInstance().sendThongBaoOK(player, "Bạn không đủ vàng, còn thiếu "
@@ -406,6 +409,7 @@ public class ShopService {
                 }
                 if (gem != 0) {
                     if (player.inventory.getGem() >= gem) {
+                        Telemetry.money(player, "shop");
                         player.inventory.subGem(gem);
                     } else {
                         Service.getInstance().sendThongBao(player, "Bạn không đủ ngọc, còn thiếu "
@@ -425,6 +429,7 @@ public class ShopService {
                         }
                     }
                     if (itemExchange == 861 && player.inventory.getRuby() >= is.costSpec) {
+                        Telemetry.money(player, "shop");
                         player.inventory.subRuby(is.costSpec);
                     } else if (itm != null && itm.isNotNullItem() && itm.quantity >= is.costSpec) {
                         InventoryService.gI().subQuantityItemsBag(player, itm, is.costSpec);
@@ -901,6 +906,7 @@ public class ShopService {
                     }
                     InventoryService.gI().sendItemBags(pl);
                 }
+                Telemetry.money(pl, "shop");
                 pl.inventory.gold += goldReceive;
                 pl.playerTask.achivements.get(ConstAchive.TRUM_NHAT_VE_CHAI).count++;
                 PlayerService.gI().sendInfoHpMpMoney(pl);

@@ -5,6 +5,8 @@
  */
 package nro.services.func.lr;
 
+import nro.liveops.Telemetry;
+
 import nro.models.item.Item;
 import nro.models.player.Player;
 import nro.services.RewardService;
@@ -57,6 +59,7 @@ public class LuckyRoundGold extends AbsLuckyRound {
 
     @Override
     public void payWithMoney(Player player, int price) {
+        Telemetry.money(player, "lucky_round");
         player.inventory.subGold(price);
     }
 

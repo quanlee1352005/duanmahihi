@@ -1,5 +1,7 @@
 package nro.services.func;
 
+import nro.liveops.Telemetry;
+
 import nro.consts.Cmd;
 import nro.consts.ConstNpc;
 import nro.consts.ConstPlayer;
@@ -501,6 +503,7 @@ public class SummonDragon {
             case ConstNpc.SHENRON_1_1:
                 switch (this.select) {
                     case 0: // 30 tỷ
+                        Telemetry.money(this.playerSummonShenron, "dragon_wish");
                         this.playerSummonShenron.inventory.addGold(30000000000L);
                         PlayerService.gI().sendInfoHpMpMoney(this.playerSummonShenron);
                         break;
@@ -595,6 +598,7 @@ public class SummonDragon {
                         }
                         break;
                     case 1: // +1,5 ngọc
+                        Telemetry.money(this.playerSummonShenron, "dragon_wish");
                         this.playerSummonShenron.inventory.gem += 10000;
                         PlayerService.gI().sendInfoHpMpMoney(this.playerSummonShenron);
                         break;
@@ -656,6 +660,7 @@ public class SummonDragon {
             case ConstNpc.SHENRON_2:
                 switch (this.select) {
                     case 0: // +150 ngọc
+                        Telemetry.money(this.playerSummonShenron, "dragon_wish");
                         this.playerSummonShenron.inventory.gem += 2000;
                         PlayerService.gI().sendInfoHpMpMoney(this.playerSummonShenron);
                         break;
@@ -671,6 +676,7 @@ public class SummonDragon {
 
                         break;
                     case 2: // 2 tr vàng
+                        Telemetry.money(this.playerSummonShenron, "dragon_wish");
                         this.playerSummonShenron.inventory.addGold(200000000);
                         PlayerService.gI().sendInfoHpMpMoney(this.playerSummonShenron);
                         break;
@@ -679,6 +685,7 @@ public class SummonDragon {
             case ConstNpc.SHENRON_3:
                 switch (this.select) {
                     case 0: // +15 ngọc
+                        Telemetry.money(this.playerSummonShenron, "dragon_wish");
                         this.playerSummonShenron.inventory.gem += 200;
                         PlayerService.gI().sendInfoHpMpMoney(this.playerSummonShenron);
                         break;
@@ -693,6 +700,7 @@ public class SummonDragon {
                         }
                         break;
                     case 2: // 200k vàng
+                        Telemetry.money(this.playerSummonShenron, "dragon_wish");
                         this.playerSummonShenron.inventory.addGold(20000000);
                         PlayerService.gI().sendInfoHpMpMoney(this.playerSummonShenron);
                         break;

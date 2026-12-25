@@ -1,5 +1,7 @@
 package nro.models.npc;
 
+import nro.liveops.Telemetry;
+
 import nro.attr.AttributeManager;
 import nro.consts.*;
 import nro.dialog.ConfirmDialog;
@@ -921,6 +923,7 @@ public class NpcFactory {
                                                         "Tiêu bớt ngọc xanh đi bạn ơi");
                                                 return;
                                             } else {
+                                                Telemetry.money(player, "npc");
                                                 player.inventory.gem += 500000;
                                                 Service.getInstance().sendMoney(player);
                                             }
@@ -1304,6 +1307,7 @@ public class NpcFactory {
                                                 Boss boss = BossManager.gI().getBossById(BossFactory.KUKU);
                                                 if (boss != null && !boss.isDie()) {
                                                     if (player.inventory.gold >= COST_FIND_BOSS) {
+                                                        Telemetry.money(player, "npc");
                                                         player.inventory.gold -= COST_FIND_BOSS;
                                                         ChangeMapService.gI().changeMap(player, boss.zone,
                                                                 boss.location.x, boss.location.y);
@@ -1330,6 +1334,7 @@ public class NpcFactory {
                                                 Boss boss = BossManager.gI().getBossById(BossFactory.MAP_DAU_DINH);
                                                 if (boss != null && !boss.isDie()) {
                                                     if (player.inventory.gold >= COST_FIND_BOSS) {
+                                                        Telemetry.money(player, "npc");
                                                         player.inventory.gold -= COST_FIND_BOSS;
                                                         ChangeMapService.gI().changeMap(player, boss.zone,
                                                                 boss.location.x, boss.location.y);
@@ -1356,6 +1361,7 @@ public class NpcFactory {
                                                 Boss boss = BossManager.gI().getBossById(BossFactory.RAMBO);
                                                 if (boss != null && !boss.isDie()) {
                                                     if (player.inventory.gold >= COST_FIND_BOSS) {
+                                                        Telemetry.money(player, "npc");
                                                         player.inventory.gold -= COST_FIND_BOSS;
                                                         ChangeMapService.gI().changeMap(player, boss.zone,
                                                                 boss.location.x, boss.location.y);
@@ -3730,6 +3736,7 @@ public class NpcFactory {
                                             case 0:
                                                 if (player.inventory.getGold() >= 50000000) {
                                                     Service.getInstance().changeFlag(player, 9);
+                                                    Telemetry.money(player, "npc");
                                                     player.inventory.subGold(50000000);
 
                                                 } else {
@@ -3763,6 +3770,7 @@ public class NpcFactory {
                                                         Service.getInstance().sendPowerInfo(player, "%",
                                                                 player.getPowerPoint());
                                                         if (Util.isTrue(1, 30)) {
+                                                            Telemetry.money(player, "npc");
                                                             player.inventory.ruby += 1;
                                                             PlayerService.gI().sendInfoHpMpMoney(player);
                                                             Service.getInstance().sendThongBao(player,
@@ -3812,6 +3820,7 @@ public class NpcFactory {
                                             case 0:
                                                 if (player.inventory.getGold() >= 50000000) {
                                                     Service.getInstance().changeFlag(player, 10);
+                                                    Telemetry.money(player, "npc");
                                                     player.inventory.subGold(50000000);
                                                 } else {
                                                     Service.getInstance().sendThongBao(player, "Không đủ vàng");
@@ -3846,6 +3855,7 @@ public class NpcFactory {
                                                         Service.getInstance().sendPowerInfo(player, "TL",
                                                                 player.getPowerPoint());
                                                         if (Util.isTrue(1, 30)) {
+                                                            Telemetry.money(player, "npc");
                                                             player.inventory.ruby += 1;
                                                             PlayerService.gI().sendInfoHpMpMoney(player);
                                                             Service.getInstance().sendThongBao(player,
@@ -4021,6 +4031,7 @@ public class NpcFactory {
                                         switch (select) {
                                             case 0:
                                                 player.mabuEgg.timeDone = 0;
+                                                Telemetry.money(player, "npc");
                                                 player.inventory.gold -= 1000000000;
                                                 Service.getInstance().sendMoney(player);
                                                 Service.getInstance().sendThongBao(player,
@@ -4130,6 +4141,7 @@ public class NpcFactory {
                                         case 1:
                                             if (player.inventory.gold >= OpenPowerService.COST_SPEED_OPEN_LIMIT_POWER) {
                                                 if (OpenPowerService.gI().openPowerSpeed(player)) {
+                                                    Telemetry.money(player, "npc");
                                                     player.inventory.gold -= OpenPowerService.COST_SPEED_OPEN_LIMIT_POWER;
                                                     Service.getInstance().sendMoney(player);
                                                 }
@@ -4146,6 +4158,7 @@ public class NpcFactory {
                                     if (select == 0) {
                                         if (player.inventory.gold >= OpenPowerService.COST_SPEED_OPEN_LIMIT_POWER) {
                                             if (OpenPowerService.gI().openPowerSpeed(player.pet)) {
+                                                Telemetry.money(player, "npc");
                                                 player.inventory.gold -= OpenPowerService.COST_SPEED_OPEN_LIMIT_POWER;
                                                 Service.getInstance().sendMoney(player);
                                             }
@@ -4795,6 +4808,7 @@ public class NpcFactory {
                                                         return;
                                                     }
 
+                                                    Telemetry.money(player, "npc");
                                                     player.inventory.gold -= 2000000000;
                                                     Service.getInstance().sendMoney(player);
 
@@ -5365,6 +5379,7 @@ public class NpcFactory {
                                                                 Service.getInstance().sendThongBao(player,
                                                                         "Bạn đã đăng ký tham gia đại hội võ thuật rồi");
                                                             } else {
+                                                                Telemetry.money(player, "npc");
                                                                 player.inventory.gold -= 10000;
                                                                 Service.getInstance().sendMoney(player);
                                                                 Service.getInstance().sendThongBao(player,
@@ -5379,6 +5394,7 @@ public class NpcFactory {
                                                                 Service.getInstance().sendThongBao(player,
                                                                         "Bạn đã đăng ký tham gia đại hội võ thuật rồi");
                                                             } else {
+                                                                Telemetry.money(player, "npc");
                                                                 player.inventory.gem -= (int) (2
                                                                         * DaiHoiVoThuatManager.gI().typeDHVT);
                                                                 Service.getInstance().sendMoney(player);
@@ -5467,6 +5483,7 @@ public class NpcFactory {
                                                             if (InventoryService.gI().finditemWoodChest(player)) {
                                                                 if (player.inventory.getGem() >= player.gemChallenge) {
                                                                     DHVT23Service.gI().startChallenge(player);
+                                                                    Telemetry.money(player, "npc");
                                                                     player.inventory.subGem(player.gemChallenge);
                                                                     PlayerService.gI().sendInfoHpMpMoney(player);
                                                                     player.goldChallenge += 50000;
@@ -5493,6 +5510,7 @@ public class NpcFactory {
                                                             if (InventoryService.gI().finditemWoodChest(player)) {
                                                                 if (player.inventory.getGold() >= goldchallenge) {
                                                                     DHVT23Service.gI().startChallenge(player);
+                                                                    Telemetry.money(player, "npc");
                                                                     player.inventory.subGold(goldchallenge);
                                                                     PlayerService.gI().sendInfoHpMpMoney(player);
                                                                     player.goldChallenge += 50000;
@@ -5531,6 +5549,7 @@ public class NpcFactory {
                                                             if (InventoryService.gI().finditemWoodChest(player)) {
                                                                 if (player.inventory.getGem() >= player.gemChallenge) {
                                                                     DHVT23Service.gI().startChallenge(player);
+                                                                    Telemetry.money(player, "npc");
                                                                     player.inventory.subGem(player.gemChallenge);
                                                                     PlayerService.gI().sendInfoHpMpMoney(player);
                                                                     player.goldChallenge += 50000;
@@ -5558,6 +5577,7 @@ public class NpcFactory {
                                                             if (InventoryService.gI().finditemWoodChest(player)) {
                                                                 if (player.inventory.getGold() >= goldchallenge) {
                                                                     DHVT23Service.gI().startChallenge(player);
+                                                                    Telemetry.money(player, "npc");
                                                                     player.inventory.subGold(goldchallenge);
                                                                     PlayerService.gI().sendInfoHpMpMoney(player);
                                                                     player.goldChallenge += 2000000;
@@ -6134,6 +6154,7 @@ public class NpcFactory {
                             player.sendMenuGotoNextFloorMabuWar = false;
                             Service.getInstance().sendPowerInfo(player, "TL", player.getPowerPoint());
                             if (Util.isTrue(1, 30)) {
+                                Telemetry.money(player, "npc");
                                 player.inventory.ruby += 1;
                                 PlayerService.gI().sendInfoHpMpMoney(player);
                                 Service.getInstance().sendThongBao(player, "Bạn nhận được 1 Hồng Ngọc");
@@ -6357,6 +6378,7 @@ public class NpcFactory {
 
     public static void processGemPurchase(Player player, int requiredVndBar, int gemAmount) {
         if (player.soDuVND >= requiredVndBar) {
+            Telemetry.money(player, "npc");
             player.inventory.gem += gemAmount;
             player.soDuVND -= requiredVndBar;
             PlayerDAO.subVndBar(player, requiredVndBar);
@@ -6640,6 +6662,7 @@ public class NpcFactory {
                             if (day >= 22 && day <= 24) {
                                 Item goldBar = ItemService.gI().createNewItem((short) ConstItem.THOI_VANG,
                                         Util.nextInt(1, 3));
+                                Telemetry.money(player, "npc");
                                 player.inventory.ruby += Util.nextInt(10, 30);
                                 goldBar.quantity = Util.nextInt(1, 3);
                                 InventoryService.gI().addItemBag(player, goldBar, 99999);

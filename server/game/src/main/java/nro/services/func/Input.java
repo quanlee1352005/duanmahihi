@@ -1,5 +1,7 @@
 package nro.services.func;
 
+import nro.liveops.Telemetry;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -174,6 +176,7 @@ public class Input {
                             Service.getInstance().sendThongBao(player, "Bạn không đủ số Dư");
                             return;
                         }
+                        Telemetry.money(player, "npc_form");
                         player.inventory.ruby += tongTien;
                         PlayerDAO.subVndBar(player, tongTien);
                         player.soDuVND -= tongTien;
@@ -273,6 +276,7 @@ public class Input {
                         long goldNhanDuoc = soLuong * 25_000_000;
                         long soGoldAll = goldNhanDuoc + player.inventory.gold;
                         if (soGoldAll <= player.inventory.getGoldLimit()) {
+                            Telemetry.money(player, "npc_form");
                             player.inventory.gold += (soLuong * 25_000_000);
                             InventoryService.gI().subQuantityItemsBag(player, thoiVang, (int) soLuong);
                             InventoryService.gI().sendItemBags(player);
@@ -301,8 +305,10 @@ public class Input {
                     if (pl != null) {
                         if (numruby > 0 && player.inventory.ruby >= numruby) {
                             Item item = InventoryService.gI().findVeTangNgoc(player);
+                            Telemetry.money(player, "npc_form");
                             player.inventory.subRuby(numruby);
                             PlayerService.gI().sendInfoHpMpMoney(player);
+                            Telemetry.money(pl, "npc_form");
                             pl.inventory.ruby += numruby;
                             PlayerService.gI().sendInfoHpMpMoney(pl);
                             Service.getInstance().sendThongBao(player, "Tặng Hồng ngọc thành công");

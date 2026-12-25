@@ -1,5 +1,7 @@
 package nro.services;
 
+import nro.liveops.Telemetry;
+
 import nro.consts.Cmd;
 import nro.consts.ConstAchive;
 import nro.consts.ConstNpc;
@@ -507,6 +509,7 @@ public class ClanService {
             if (flagBag != null) {
                 if (flagBag.gold > 0) {
                     if (player.inventory.gold >= flagBag.gold) {
+                        Telemetry.money(player, "clan");
                         player.inventory.gold -= flagBag.gold;
                     } else {
                         Service.getInstance().sendThongBao(player, "Bạn không đủ vàng, còn thiếu "
@@ -516,6 +519,7 @@ public class ClanService {
                 }
                 if (flagBag.gem > 0) {
                     if (player.inventory.getGem() >= flagBag.gem) {
+                        Telemetry.money(player, "clan");
                         player.inventory.subGem(flagBag.gem);
                     } else {
                         Service.getInstance().sendThongBao(player, "Bạn không đủ ngọc, còn thiếu "
@@ -743,6 +747,7 @@ public class ClanService {
             if (flagBag != null) {
                 if (flagBag.gold > 0) {
                     if (player.inventory.gold >= flagBag.gold) {
+                        Telemetry.money(player, "clan");
                         player.inventory.gold -= flagBag.gold;
                     } else {
                         Service.getInstance().sendThongBao(player, "Bạn không đủ vàng, còn thiếu "
@@ -752,6 +757,7 @@ public class ClanService {
                 }
                 if (flagBag.gem > 0) {
                     if (player.inventory.getGem() >= flagBag.gem) {
+                        Telemetry.money(player, "clan");
                         player.inventory.subGem(flagBag.gem);
                     } else {
                         Service.getInstance().sendThongBao(player, "Bạn không đủ ngọc, còn thiếu "

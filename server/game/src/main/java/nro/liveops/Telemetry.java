@@ -9,6 +9,8 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ConcurrentHashMap;
@@ -39,6 +41,8 @@ public final class Telemetry {
     private final AtomicLong dropped = new AtomicLong();
     /** Last seen [gold, gem, ruby] per online player id, for CURRENCY_CHANGE diffs. */
     private final Map<Long, long[]> balances = new ConcurrentHashMap<>();
+    /** What touched each online player's money since the last diff ("shop", "trade"...): the diff reports it. */
+    private final Map<Long, Set<String>> moneySources = new ConcurrentHashMap<>();
     // HTTP/1.1: the default HTTP/2 h2c upgrade makes Node close the connection.
     private final HttpClient http = HttpClient.newBuilder()
             .version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(3)).build();
@@ -118,6 +122,7 @@ public final class Telemetry {
         }
         diffBalance(p);
         balances.remove(p.id);
+        moneySources.remove(p.id);
         Session s = p.getSession();
         JSONObject payload = new JSONObject()
                 .put("action", "LOGOUT").put("player_id", p.id).put("name", p.name);
@@ -199,6 +204,16 @@ public final class Telemetry {
 
     private static final String[] CURRENCIES = {"gold", "gem", "ruby"};
 
+    /**
+     * Marks the source of the player's next gold/gem/ruby change. Called on the line before each change,
+     * so CURRENCY_CHANGE can say what moved the money; a change with no mark is reported as "unknown".
+     */
+    public static void money(Player p, String source) {
+        if (I.running && p != null) {
+            I.moneySources.computeIfAbsent(p.id, k -> ConcurrentHashMap.newKeySet()).add(source);
+        }
+    }
+
     /** CURRENCY_CHANGE per currency that moved since the last snapshot. Money is changed in ~70 places, so we diff instead of hooking each. */
     private void diffBalance(Player p) {
         if (p.inventory == null) {
@@ -206,16 +221,18 @@ public final class Telemetry {
         }
         long[] now = balance(p);
         long[] before = balances.put(p.id, now);
+        Set<String> marked = moneySources.remove(p.id);
         if (before == null) {
             return;
         }
+        JSONArray sources = marked == null || marked.isEmpty() ? new JSONArray().put("unknown") : new JSONArray(new TreeSet<>(marked));
         Session s = p.getSession();
         for (int i = 0; i < now.length; i++) {
             if (now[i] != before[i]) {
                 JSONObject payload = new JSONObject()
                         .put("player_id", p.id).put("name", p.name).put("currency", CURRENCIES[i])
                         .put("before", before[i]).put("change", now[i] - before[i]).put("after", now[i])
-                        .put("source", "periodic_diff");
+                        .put("source", "periodic_diff").put("sources", sources);
                 emit("CURRENCY_CHANGE", s == null ? null : s.userId, null, payload);
             }
         }

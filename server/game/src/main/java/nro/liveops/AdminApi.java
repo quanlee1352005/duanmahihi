@@ -251,8 +251,10 @@ public final class AdminApi {
             InventoryService.gI().addItemBag(p, item, 0);
         }
         if (gold > 0) {
+            Telemetry.money(p, "admin_mail");
             p.inventory.addGold(gold);
         }
+        Telemetry.money(p, "admin_mail");
         p.inventory.gem += (int) gem;
         p.inventory.ruby += (int) ruby;
         Service.getInstance().sendMoney(p);

@@ -1,5 +1,7 @@
 package nro.services;
 
+import nro.liveops.Telemetry;
+
 import nro.consts.Cmd;
 import nro.consts.ConstAchive;
 import nro.jdbc.DBService;
@@ -241,6 +243,7 @@ public class PlayerService {
                         : COST_GOLD_HOI_SINH;
 
         if (player.inventory.gem >= cost) {
+            Telemetry.money(player, "revive");
             player.inventory.gem -= cost;
             Service.getInstance().sendMoney(player);
             Service.getInstance().hsChar(player, player.nPoint.hpMax, player.nPoint.mpMax);
