@@ -993,6 +993,8 @@ public class Manager {
         nro.liveops.LiveOps.ingestKey = properties.getProperty("liveops.ingest_key", "").trim();
         nro.liveops.LiveOps.adminPort = Integer.parseInt(properties.getProperty("liveops.admin_port", "0").trim());
         nro.liveops.LiveOps.adminSecret = properties.getProperty("liveops.admin_secret", "").trim();
+        // -Dlogin.port=... wins over the file, e.g. for tests when 3105 is taken
+        loginPort = Integer.getInteger("login.port", loginPort);
         if (properties.containsKey("update.timelogin")) {
             ServerManager.updateTimeLogin = Boolean.parseBoolean(properties.getProperty("update.timelogin"));
         }

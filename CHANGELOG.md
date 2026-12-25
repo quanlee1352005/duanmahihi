@@ -14,6 +14,10 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
   - thêm key `login.port`.
   (`feat/liveops-dashboard-hooks`)
 
+### Build và cấu trúc
+
+- Cổng login server đọc từ config: game server đọc `login.port` trong `server.properties`, ghi đè được bằng `-Dlogin.port`; login server ghi đè `server.port` của `server.ini` bằng `-Dserver.port`. `run-tests.sh` thêm `LOGIN_PORT` (`fix/login-port-config`).
+
 ### Sửa lỗi
 
 - **B23**: các `getConnectionFor...()` trả về connection dùng chung, nhưng hàng chục chỗ bọc nó trong try-with-resources nên đóng luôn connection mà luồng khác đang dùng. Giờ các hàm này trả về proxy bỏ qua `close()`, connection thật được mở lại khi hỏng. Gộp 9 hàm trùng lặp thành `DBService.shared(slot)` (`fix/shared-connection-close`).
