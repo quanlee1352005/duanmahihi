@@ -1,5 +1,7 @@
 package nro.services;
 
+import nro.liveops.Telemetry;
+
 import nro.utils.Log;
 
 import nro.jdbc.DBService;
@@ -181,16 +183,19 @@ public class GiftService {
         }
 
         if (gift.gold > 0) {
+            Telemetry.money(player, "giftcode");
             player.inventory.addGold(gift.gold);
             sb.append(String.format("- %s vàng", Util.numberToMoney(gift.gold))).append("\b");
         }
 
         if (gift.gem > 0) {
+            Telemetry.money(player, "giftcode");
             player.inventory.gem += gift.gem;
             sb.append(String.format("- %s ngọc xanh", Util.numberToMoney(gift.gem))).append("\b");
         }
 
         if (gift.ruby > 0) {
+            Telemetry.money(player, "giftcode");
             player.inventory.ruby += gift.ruby;
             sb.append(String.format("- %s hồng ngọc", Util.numberToMoney(gift.ruby))).append("\b");
         }

@@ -1,5 +1,7 @@
 package nro.models.npc.specialnpc;
 
+import nro.liveops.Telemetry;
+
 import nro.consts.ConstAchive;
 import nro.consts.ConstNpc;
 import nro.models.npc.NpcManager;
@@ -211,6 +213,7 @@ public class MagicTree {
             Service.getInstance().sendThongBao(player, "Bạn không đủ vàng để nâng cấp, còn thiếu "
                     + (goldRequire - this.player.inventory.gold) + " vàng nữa");
         } else {
+            Telemetry.money(this.player, "magic_tree");
             this.player.inventory.gold -= goldRequire;
             PlayerService.gI().sendInfoHpMpMoney(this.player);
             this.isUpgrade = true;
@@ -222,6 +225,7 @@ public class MagicTree {
     public void unupgradeMagicTree() {
         short gold = PEA_UPGRADE[this.level - 1][3];
         int goldReturn = (gold * (this.level <= 3 ? 1000 : 1000000)) / 2;
+        Telemetry.money(this.player, "magic_tree");
         this.player.inventory.gold += goldReturn;
         PlayerService.gI().sendInfoHpMpMoney(this.player);
         this.isUpgrade = false;

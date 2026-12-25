@@ -1,5 +1,7 @@
 package nro.models.kigui;
 
+import nro.liveops.Telemetry;
+
 import nro.utils.Log;
 
 import lombok.Getter;
@@ -121,6 +123,7 @@ public class KiGuiShop {
                 show(player);
                 return;
             }
+            Telemetry.money(player, "consignment");
             player.inventory.subRuby(50);
             Service.getInstance().sendMoney(player);
             consignmentItem.setUpTop(true);

@@ -1,5 +1,7 @@
 package nro.services.func;
 
+import nro.liveops.Telemetry;
+
 import nro.jdbc.DBService;
 import nro.jdbc.daos.HistoryTransactionDAO;
 import nro.jdbc.daos.PlayerDAO;
@@ -347,7 +349,9 @@ public class Trade {
                     }
                 }
                 if (tradeStatus == SUCCESS) {
+                    Telemetry.money(player1, "trade");
                     player1.inventory.gold += goldTrade2;
+                    Telemetry.money(player2, "trade");
                     player2.inventory.gold += goldTrade1;
                     player1.inventory.gold -= goldTrade1;
                     player2.inventory.gold -= goldTrade2;

@@ -1,5 +1,7 @@
 package nro.services.func;
 
+import nro.liveops.Telemetry;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -718,6 +720,7 @@ public class UseItem {
                 listClothesReward = new int[] { randClothes(param), randClothes(param), randClothes(param) };
                 listItemReward = Util.pickNRandInArr(listItem, 5);
                 int ruby = Util.nextInt(1, 5);
+                Telemetry.money(pl, "use_item");
                 pl.inventory.ruby += ruby;
                 pl.textRuongGo.add(text + "|1| " + ruby + " Hồng Ngọc");
             }
@@ -747,6 +750,7 @@ public class UseItem {
             NpcService.gI().createMenuConMeo(pl, ConstNpc.RUONG_GO, -1,
                     "Bạn nhận được\n|1|+" + Util.numberToMoney(gold) + " vàng", "OK [" + pl.textRuongGo.size() + "]");
             InventoryService.gI().subQuantityItemsBag(pl, item, 1);
+            Telemetry.money(pl, "use_item");
             pl.inventory.addGold(gold);
             InventoryService.gI().sendItemBags(pl);
             PlayerService.gI().sendInfoHpMpMoney(pl);
@@ -1193,6 +1197,7 @@ public class UseItem {
 
             if (Util.isTrue(30, 100)) {
                 int ruby = Util.nextInt(1, 5);
+                Telemetry.money(pl, "use_item");
                 pl.inventory.ruby += ruby;
                 CombineServiceNew.gI().sendEffectOpenItem(pl, item.template.iconID, (short) 7743);
                 PlayerService.gI().sendInfoHpMpMoney(pl);
@@ -1422,6 +1427,7 @@ public class UseItem {
                             CombineServiceNew.gI().sendEffectOpenItem(pl, icon[0], icon[1]);
                             InventoryService.gI().addItemBag(pl, it, 0);
                             int ruby = Util.nextInt(1, 5);
+                            Telemetry.money(pl, "use_item");
                             pl.inventory.ruby += ruby;
                             InventoryService.gI().sendItemBags(pl);
                             PlayerService.gI().sendInfoHpMpMoney(pl);
@@ -1443,6 +1449,7 @@ public class UseItem {
 
                             if (Util.isTrue(5, 90)) {
                                 int ruby = Util.nextInt(1, 3);
+                                Telemetry.money(pl, "use_item");
                                 pl.inventory.ruby += ruby;
                                 CombineServiceNew.gI().sendEffectOpenItem(pl, item.template.iconID, (short) 7743);
                                 PlayerService.gI().sendInfoHpMpMoney(pl);
@@ -1598,6 +1605,7 @@ public class UseItem {
             short[] icon = new short[2];
             icon[0] = item.template.iconID;
             if (index <= 3 && index >= 0) {
+                Telemetry.money(pl, "use_item");
                 pl.inventory.addGold(Util.nextInt(gold[0][0], gold[0][1]));
                 PlayerService.gI().sendInfoHpMpMoney(pl);
                 icon[1] = 930;
@@ -1699,6 +1707,7 @@ public class UseItem {
             short[] icon = new short[2];
             icon[0] = item.template.iconID;
             if (index <= 3) {
+                Telemetry.money(pl, "use_item");
                 pl.inventory.addGold(Util.nextInt(gold[0][0], gold[0][1]));
                 PlayerService.gI().sendInfoHpMpMoney(pl);
                 icon[1] = 930;

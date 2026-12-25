@@ -1,5 +1,7 @@
 package nro.services.func;
 
+import nro.liveops.Telemetry;
+
 import nro.utils.Log;
 
 import nro.consts.ConstItem;
@@ -1527,6 +1529,7 @@ public class CombineServiceNew {
             Service.getInstance().sendThongBao(player, "Con cần 12.5 tỷ vàng để nâng cấp!");
             return;
         }
+        Telemetry.money(player, "combine");
         player.inventory.subGold(COST_NANG_CAP_DO_TL);
         byte itemGender = (dtl.template.type != 4) ? dtl.template.gender : player.gender;
 
@@ -1590,6 +1593,7 @@ public class CombineServiceNew {
                         Service.getInstance().sendThongBao(player, "Không đủ Mảnh vỡ bông tai");
                         return;
                     }
+                    Telemetry.money(player, "combine");
                     player.inventory.gold -= gold;
                     player.inventory.gem -= gem;
                     if (Util.isTrue(player.combineNew.ratioCombine, 100)) {
@@ -1729,6 +1733,7 @@ public class CombineServiceNew {
                             break;
                         }
                     }
+                    Telemetry.money(player, "combine");
                     player.inventory.gold -= 10_000_000;
                     InventoryService.gI().subQuantityItemsBag(player, cuonSachCu, 10);
                     InventoryService.gI().sendItemBags(player);
@@ -1769,6 +1774,7 @@ public class CombineServiceNew {
                 }
                 if (luotTay == 0) {
 
+                    Telemetry.money(player, "combine");
                     player.inventory.gold -= goldPhanra;
                     InventoryService.gI().subQuantityItemsBag(player, sachTuyetKy, 1);
                     InventoryService.gI().addItemBag(player, cuonSachCu, 999);
@@ -1864,6 +1870,7 @@ public class CombineServiceNew {
                 }
             }
             if (bongTai != null && daXanhLam != null && manhHon.quantity >= 99) {
+                Telemetry.money(player, "combine");
                 player.inventory.gem -= gem;
                 InventoryService.gI().subQuantityItemsBag(player, manhHon, 99);
                 InventoryService.gI().subQuantityItemsBag(player, daXanhLam, 1);
@@ -1931,6 +1938,7 @@ public class CombineServiceNew {
         Item itemManh = player.combineNew.itemsCombine.stream()
                 .filter(item -> item.isNotNullItem() && item.isManhTS() && item.quantity >= 999).findFirst().get();
 
+        Telemetry.money(player, "combine");
         player.inventory.gold -= COST;
         sendEffectSuccessCombine(player);
         short[][] itemIds = { { 1048, 1051, 1054, 1057, 1060 }, { 1049, 1052, 1055, 1058, 1061 },
@@ -2031,6 +2039,7 @@ public class CombineServiceNew {
                         for (Item it : list) {
                             InventoryService.gI().subQuantityItemsBag(player, it, 1);
                         }
+                        Telemetry.money(player, "combine");
                         player.inventory.subGold(COST_DAP_DO_KICH_HOAT);
                         InventoryService.gI().sendItemBags(player);
                         Service.getInstance().sendMoney(player);
@@ -2107,6 +2116,7 @@ public class CombineServiceNew {
                                         trangBiCanChuyenHoa.itemOptions.get(i).param));
                     }
 
+                    Telemetry.money(player, "combine");
                     player.inventory.gold -= 2_000_000_000;
                     Service.getInstance().sendMoney(player);
                     InventoryService.gI().addItemBag(player, trangBiCanChuyenHoa_2, 1);
@@ -2190,6 +2200,7 @@ public class CombineServiceNew {
                                         trangBiCanChuyenHoa.itemOptions.get(i).param));
                     }
 
+                    Telemetry.money(player, "combine");
                     player.inventory.gem -= ngocChuyenHoa;
                     Service.getInstance().sendMoney(player);
                     InventoryService.gI().addItemBag(player, trangBiCanChuyenHoa_2, 1);
@@ -2233,6 +2244,7 @@ public class CombineServiceNew {
                     }
                     if (canBeExtend) {
                         if (expiredDate.param > 0) {
+                            Telemetry.money(player, "combine");
                             player.inventory.subGold(COST_GIA_HAN_CAI_TRANG);
                             sendEffectSuccessCombine(player);
                             expiredDate.param++;
@@ -2276,6 +2288,7 @@ public class CombineServiceNew {
                 if (InventoryService.gI().getCountEmptyBag(player) > 0
                         && player.inventory.gold >= COST_DAP_DO_KICH_HOAT) {
 
+                    Telemetry.money(player, "combine");
                     player.inventory.subGold(COST_DAP_DO_KICH_HOAT);
 
                     int soluongitem = ConstItem.LIST_ITEM_CLOTHES[0][0].length;
@@ -2337,6 +2350,7 @@ public class CombineServiceNew {
             if (nr1s != null && doThan != null) {
                 if (InventoryService.gI().getCountEmptyBag(player) > 0
                         && player.inventory.gold >= COST_DOI_MANH_KICH_HOAT) {
+                    Telemetry.money(player, "combine");
                     player.inventory.gold -= COST_DOI_MANH_KICH_HOAT;
                     int tiLe = buaBaoVe != null ? 100 : 50;
                     if (Util.isTrue(tiLe, 100)) {
@@ -2449,6 +2463,7 @@ public class CombineServiceNew {
             if (dhd != null) {
                 if (InventoryService.gI().getCountEmptyBag(player) > 0
                         && player.inventory.gold >= COST_DAP_DO_KICH_HOAT) {
+                    Telemetry.money(player, "combine");
                     player.inventory.gold -= COST_DAP_DO_KICH_HOAT;
                     int tiLe = dtl != null ? 100 : 40;
                     if (Util.isTrue(tiLe, 100)) {
@@ -2482,6 +2497,7 @@ public class CombineServiceNew {
             if (item.isNotNullItem() && item.template.id >= 555 && item.template.id <= 567) {
                 if (InventoryService.gI().getCountEmptyBag(player) > 0
                         && player.inventory.gold >= COST_DOI_VE_DOI_DO_HUY_DIET) {
+                    Telemetry.money(player, "combine");
                     player.inventory.gold -= COST_DOI_VE_DOI_DO_HUY_DIET;
                     Item ticket = ItemService.gI().createNewItem((short) (2001 + item.template.type));
                     ticket.itemOptions.add(new ItemOption(30, 0));
@@ -2526,6 +2542,7 @@ public class CombineServiceNew {
                     }
                 }
                 if (star < starEmpty) {
+                    Telemetry.money(player, "combine");
                     player.inventory.subGem(gem);
                     int optionId = getOptionDaPhaLe(daPhaLe);
                     int param = getParamDaPhaLe(daPhaLe);
@@ -2582,6 +2599,7 @@ public class CombineServiceNew {
                     }
                 }
                 if (star < MAX_STAR_ITEM) {
+                    Telemetry.money(player, "combine");
                     player.inventory.gold -= gold;
                     player.inventory.subGem(gem);
                     if (Util.isTrue(player.combineNew.ratioCombine, 400)) {
@@ -2633,6 +2651,7 @@ public class CombineServiceNew {
                 }
                 if (star < MAX_STAR_ITEM) {
                     for (int i = 0; i < 10; i++) {
+                        Telemetry.money(player, "combine");
                         player.inventory.gold -= gold;
                         player.inventory.subGem(gem);
                         if (Util.isTrue(player.combineNew.ratioCombine, 400)) {
@@ -2690,6 +2709,7 @@ public class CombineServiceNew {
                 }
                 if (star < MAX_STAR_ITEM) {
                     for (int i = 0; i < 100; i++) {
+                        Telemetry.money(player, "combine");
                         player.inventory.gold -= gold;
                         player.inventory.subGem(gem);
                         if (Util.isTrue(player.combineNew.ratioCombine, 400)) {
@@ -2747,6 +2767,7 @@ public class CombineServiceNew {
                             sendEffectCombineDB(player, item.template.iconID);
                         }
                         InventoryService.gI().subQuantityItemsBag(player, item, 7);
+                        Telemetry.money(player, "combine");
                         player.inventory.gold -= 500000000;
                         Service.getInstance().sendMoney(player);
                         InventoryService.gI().sendItemBags(player);
@@ -2816,6 +2837,7 @@ public class CombineServiceNew {
                         InventoryService.gI().subQuantityItemsBag(player, doThan, 1);
                         InventoryService.gI().subQuantityItemsBag(player, daNangCap, 1);
                         InventoryService.gI().sendItemBags(player);
+                        Telemetry.money(player, "combine");
                         player.inventory.gold -= 2000000000L;
                         Service.getInstance().sendMoney(player);
                         sendEffectSuccessCombine(player);
@@ -2824,6 +2846,7 @@ public class CombineServiceNew {
                         InventoryService.gI().subQuantityItemsBag(player, doThan, 1);
                         InventoryService.gI().subQuantityItemsBag(player, daNangCap, 1);
                         InventoryService.gI().sendItemBags(player);
+                        Telemetry.money(player, "combine");
                         player.inventory.gold -= 2000000000L;
                         Service.getInstance().sendMoney(player);
                         sendEffectFailCombine(player);
@@ -2901,6 +2924,7 @@ public class CombineServiceNew {
                     }
                 }
                 if (level < MAX_LEVEL_ITEM) {
+                    Telemetry.money(player, "combine");
                     player.inventory.gold -= gold;
                     ItemOption option = null;
                     ItemOption option2 = null;

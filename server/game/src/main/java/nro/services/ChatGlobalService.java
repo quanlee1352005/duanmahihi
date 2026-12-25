@@ -1,5 +1,7 @@
 package nro.services;
 
+import nro.liveops.Telemetry;
+
 import nro.consts.Cmd;
 import nro.models.Part;
 import nro.models.PartManager;
@@ -67,6 +69,7 @@ public class ChatGlobalService implements Runnable {
             if (player.inventory.getGold() >= 60000000) {
                 if (player.isAdmin() || Util.canDoWithTime(player.lastTimeChatGlobal, 180000)) {
                     if (player.isAdmin() || player.nPoint.power >= 20000000L) {
+                        Telemetry.money(player, "chat_global");
                         player.inventory.subGold(60000000);
                         Service.getInstance().sendMoney(player);
                         player.lastTimeChatGlobal = System.currentTimeMillis();
