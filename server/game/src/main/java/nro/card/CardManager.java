@@ -5,6 +5,8 @@
  */
 package nro.card;
 
+import nro.utils.Log;
+
 import nro.jdbc.DBService;
 import nro.models.item.ItemOption;
 import java.sql.PreparedStatement;
@@ -87,7 +89,7 @@ public class CardManager {
                 ps.close();
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.error(CardManager.class, ex);
         }
     }
 

@@ -504,7 +504,7 @@ public class ChangeMapService {
         try {
             Thread.sleep(9000);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            Log.error(ChangeMapService.class, e);
         }
     }
 
@@ -516,7 +516,7 @@ public class ChangeMapService {
         try {
             Thread.sleep(9000);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            Log.error(ChangeMapService.class, e);
         }
     }
 
@@ -529,7 +529,7 @@ public class ChangeMapService {
         try {
             Thread.sleep(9000);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            Log.error(ChangeMapService.class, e);
         }
     }
 

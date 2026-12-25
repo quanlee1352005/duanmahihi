@@ -58,7 +58,7 @@ public class FileIO {
             openFileInput.close();
             return byteArrayOutputStream;
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.error(FileIO.class, e);
             return null;
         }
     }

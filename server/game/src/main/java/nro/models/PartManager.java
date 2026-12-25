@@ -61,7 +61,7 @@ public class PartManager {
             ps.close();
             setData();
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            Log.error(PartManager.class, ex);
         }
     }
 
@@ -104,7 +104,7 @@ public class PartManager {
             this.data = ms.getData();
             ds.close();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(PartManager.class, ex);
         }
     }
 

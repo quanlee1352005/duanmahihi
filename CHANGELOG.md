@@ -13,6 +13,7 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
   - telemetry gửi theo lô về dashboard: đăng nhập/đăng xuất, giao dịch, biến động vàng/ngọc/hồng ngọc (so mỗi 10 giây), vòng quay may mắn (đã trả gì, nhận gì), nhặt đồ rơi và vứt đồ, lỗi server (mọi log ERROR của log4j và exception không ai bắt, gom theo loại, mỗi loại tối đa 1 lần mỗi 10 giây), heartbeat;
   - Admin API chỉ nghe `127.0.0.1`, ký HMAC, chống gửi lặp theo `request_id`: khóa/mở tài khoản (kick nếu đang online), danh sách online, phát quà vào hành trang người đang online, đặt tỉ lệ EXP, thông báo toàn server;
   - thêm key `login.port`.
+  - 156 chỗ `e.printStackTrace()` đổi sang `Log.error(...)`: lỗi giờ vào `log/error.log` và lên dashboard thay vì chỉ in ra console. `Log.error` nhận `Throwable`.
   (`feat/liveops-dashboard-hooks`)
 
 ### Build và cấu trúc

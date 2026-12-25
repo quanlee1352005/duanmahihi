@@ -1,5 +1,7 @@
 package nro.models.boss.boss_doanh_trai;
 
+import nro.utils.Log;
+
 import nro.consts.ConstPlayer;
 import nro.consts.ConstRatio;
 import nro.models.boss.BossData;
@@ -64,7 +66,7 @@ public class NinjaAoTimFake extends NinjaAoTim {
                 }
             }
         } catch (Exception ex) {
-            // ex.printStackTrace();
+            // Log.error(NinjaAoTimFake.class, ex);
         }
     }
 

@@ -1,5 +1,7 @@
 package nro.models.map;
 
+import nro.utils.Log;
+
 import nro.jdbc.DBService;
 import lombok.Getter;
 import org.json.JSONArray;
@@ -62,7 +64,7 @@ public class EffectEventManager {
                 ps.close();
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            Log.error(EffectEventManager.class, e);
         }
     }
 

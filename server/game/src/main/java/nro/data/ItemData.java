@@ -1,5 +1,7 @@
 package nro.data;
 
+import nro.utils.Log;
+
 import nro.models.item.ItemOptionTemplate;
 import nro.models.item.ItemTemplate;
 import nro.server.Manager;
@@ -63,7 +65,7 @@ public class ItemData {
             session.doSendMessage(msg);
             msg.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(ItemData.class, e);
         }
     }
 
@@ -92,7 +94,7 @@ public class ItemData {
             session.doSendMessage(msg);
             msg.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(ItemData.class, e);
         }
     }
     //-------------------------------------------------------- end update client

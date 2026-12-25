@@ -1,5 +1,7 @@
 package nro.models.kigui;
 
+import nro.utils.Log;
+
 import lombok.Getter;
 import nro.dialog.ConfirmDialog;
 import nro.models.item.Item;
@@ -97,7 +99,7 @@ public class KiGuiShop {
                 return;
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.error(KiGuiShop.class, e);
         }
     }
 
@@ -443,7 +445,7 @@ public class KiGuiShop {
             player.sendMessage(msg);
             msg.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(KiGuiShop.class, e);
         }
     }
 
@@ -499,7 +501,7 @@ public class KiGuiShop {
             player.sendMessage(msg);
             msg.cleanup();
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.error(KiGuiShop.class, e);
         }
     }
 

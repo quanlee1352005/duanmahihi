@@ -5,6 +5,8 @@
  */
 package nro.resources;
 
+import nro.utils.Log;
+
 import com.google.gson.Gson;
 import nro.resources.entity.EffectData;
 import nro.resources.entity.ImageByName;
@@ -138,7 +140,7 @@ public abstract class AbsResources {
                 }
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.error(AbsResources.class, e);
         }
     }
 
@@ -166,7 +168,7 @@ public abstract class AbsResources {
                 }
             }
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(AbsResources.class, ex);
         }
     }
 
@@ -195,7 +197,7 @@ public abstract class AbsResources {
             File f = new File(this.folder, path);
             return Files.readString(new File(this.folder, path).toPath());
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(AbsResources.class, ex);
             return "";
         }
     }

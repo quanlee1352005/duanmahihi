@@ -117,7 +117,7 @@ public class AccountDAO {
             try {
                 ps.close();
             } catch (SQLException ex) {
-                ex.printStackTrace();
+                Log.error(AccountDAO.class, ex);
             }
         }
         return key;

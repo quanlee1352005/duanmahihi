@@ -360,7 +360,7 @@ public class Util {
                 result += 60 * m;
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Util.class, e);
         }
         return result;
     }
@@ -387,7 +387,7 @@ public class Util {
             done = done.replaceAll("%1", "giờ").replaceAll("%2", "phút");
             return done;
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Util.class, e);
             return "";
         }
     }
@@ -413,7 +413,7 @@ public class Util {
             Date date2 = Util.dateFormatDay.parse(Util.dateFormatDay.format(when));
             return !date1.equals(date2) && !date1.before(date2);
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Util.class, e);
             return false;
         }
     }
@@ -422,7 +422,7 @@ public class Util {
         try {
             return dateFormat.parse(str);
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Util.class, e);
             return null;
         }
     }

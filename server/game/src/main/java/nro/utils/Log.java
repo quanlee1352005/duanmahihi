@@ -49,11 +49,11 @@ public class Log {
         logger.error(text);
     }
 
-    public static void error(Class clazz, Exception ex, String logs) {
+    public static void error(Class clazz, Throwable ex, String logs) {
         logger.error(clazz.getName() + ":" + logs, ex);
     }
 
-    public static void error(Class clazz, Exception ex) {
+    public static void error(Class clazz, Throwable ex) {
         // EOFException here means a client packet shorter than its handler expects: malformed input, not a server bug
         if (ex instanceof java.io.EOFException) {
             return;

@@ -1,3 +1,4 @@
+import nro.utils.Log;
 //package nro.models.SieuHang;
 //
 //import java.sql.Connection;
@@ -117,7 +118,7 @@
 //            System.out.println("OK");
 //            setTime(185);
 //        } catch (Exception e) {
-//            e.printStackTrace();
+//            Log.error(SieuHang_BackUp.class, e);
 //        }
 //    }
 //
