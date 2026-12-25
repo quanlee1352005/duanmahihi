@@ -154,7 +154,7 @@ public class ClanService {
                     break;
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(ClanService.class, e);
 
         }
     }

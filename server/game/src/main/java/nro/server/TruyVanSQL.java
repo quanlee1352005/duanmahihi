@@ -1,5 +1,7 @@
 package nro.server;
 
+import nro.utils.Log;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -47,9 +49,9 @@ public class TruyVanSQL {
             stmt.close();
             conn.close();
         } catch (SQLException se) {
-            se.printStackTrace();
+            Log.error(TruyVanSQL.class, se);
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(TruyVanSQL.class, e);
         } finally {
             // Bước 7: Đảm bảo đóng tất cả các tài nguyên khi kết thúc
             try {
@@ -59,7 +61,7 @@ public class TruyVanSQL {
             try {
                 if (conn != null) conn.close();
             } catch (SQLException se) {
-                se.printStackTrace();
+                Log.error(TruyVanSQL.class, se);
             }
         }
 

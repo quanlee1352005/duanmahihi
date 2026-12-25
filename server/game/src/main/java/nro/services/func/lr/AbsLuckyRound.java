@@ -5,6 +5,8 @@
  */
 package nro.services.func.lr;
 
+import nro.utils.Log;
+
 import nro.consts.Cmd;
 import nro.liveops.Telemetry;
 import nro.models.item.Item;
@@ -82,7 +84,7 @@ public abstract class AbsLuckyRound {
             player.sendMessage(ms);
             ms.cleanup();
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.error(AbsLuckyRound.class, e);
         }
     }
 
@@ -98,7 +100,7 @@ public abstract class AbsLuckyRound {
             player.sendMessage(ms);
             ms.cleanup();
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.error(AbsLuckyRound.class, e);
         }
     }
 

@@ -5,6 +5,8 @@
  */
 package nro.models.map.dungeon;
 
+import nro.utils.Log;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -84,7 +86,7 @@ public class DungeonManager implements Runnable {
                 try {
                     Thread.sleep(1000 - (now2 - now));
                 } catch (InterruptedException ex) {
-                    ex.printStackTrace();
+                    Log.error(DungeonManager.class, ex);
                 }
             }
         }

@@ -69,7 +69,7 @@ public class EffectSkillService {
             Service.getInstance().sendMessAllPlayerInMap(player, msg);
             msg.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(EffectSkillService.class, e);
         }
     }
 

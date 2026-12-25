@@ -4,6 +4,8 @@
  */
 package nro.power;
 
+import nro.utils.Log;
+
 import nro.jdbc.DBService;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -59,7 +61,7 @@ public class PowerLimitManager {
                 ps.close();
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.error(PowerLimitManager.class, ex);
         }
     }
 

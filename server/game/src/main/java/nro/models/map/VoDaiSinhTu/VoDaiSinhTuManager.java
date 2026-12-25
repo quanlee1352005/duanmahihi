@@ -1,5 +1,7 @@
 package nro.models.map.VoDaiSinhTu;
 
+import nro.utils.Log;
+
 import nro.utils.Util;
 
 import java.util.ArrayList;
@@ -30,7 +32,7 @@ public class VoDaiSinhTuManager {
                     try {
                         mc.update();
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        Log.error(VoDaiSinhTuManager.class, e);
                     }
                 }
                 list.removeAll(toRemove);

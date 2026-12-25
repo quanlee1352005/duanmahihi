@@ -105,7 +105,7 @@ public class LoginController {
                 Client.gI().kickSession(player.getSession());
             }
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(LoginController.class, ex);
         }
     }
 
@@ -174,7 +174,7 @@ public class LoginController {
                 }
             }
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(LoginController.class, ex);
         }
 
     }

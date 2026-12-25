@@ -1,5 +1,7 @@
 package nro.services;
 
+import nro.utils.Log;
+
 import nro.jdbc.DBService;
 import nro.models.item.Item;
 import nro.models.item.ItemOption;
@@ -148,7 +150,7 @@ public class GiftService {
                 stmt.close();
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(GiftService.class, e);
         }
     }
 
@@ -169,7 +171,7 @@ public class GiftService {
                 stmt.close();
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            Log.error(GiftService.class, e);
         }
         return false;
     }
@@ -186,7 +188,7 @@ public class GiftService {
             stmt.executeUpdate();
             stmt.close();
         } catch (SQLException e) {
-            e.printStackTrace();
+            Log.error(GiftService.class, e);
         }
     }
 

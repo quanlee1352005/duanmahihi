@@ -525,7 +525,7 @@ public class Zone {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(Zone.class, e);
             Log
                     .error(MapService.class,
                             e);

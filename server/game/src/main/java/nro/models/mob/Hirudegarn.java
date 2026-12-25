@@ -5,6 +5,8 @@
  */
 package nro.models.mob;
 
+import nro.utils.Log;
+
 import nro.consts.Cmd;
 import nro.models.player.Player;
 import nro.server.io.Message;
@@ -86,7 +88,7 @@ public class Hirudegarn extends BigBoss {
             Service.getInstance().sendMessAllPlayerInMap(zone, ms);
             ms.cleanup();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(Hirudegarn.class, ex);
         }
 
     }
@@ -131,7 +133,7 @@ public class Hirudegarn extends BigBoss {
             Service.getInstance().sendMessAllPlayerInMap(zone, ms);
             ms.cleanup();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(Hirudegarn.class, ex);
         }
 
     }

@@ -927,7 +927,7 @@ public class UseItem {
 
             player.sendMessage(msg);
         } catch (Exception e) {
-            e.printStackTrace(); // Hoặc Log.error(...)
+            Log.error(UseItem.class, e); // Hoặc Log.error(...)
         } finally {
             if (msg != null) {
                 msg.cleanup();

@@ -103,7 +103,7 @@ public class ServerManager {
 
             activeServerSocket();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(ServerManager.class, e);
 
         }
     }
@@ -234,7 +234,7 @@ public class ServerManager {
                         Thread.sleep(delay - timeUpdate);
                     }
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    Log.error(ServerManager.class, e);
                 }
             }
         }, "Update Attribute Server").start();
@@ -255,7 +255,7 @@ public class ServerManager {
                         Thread.sleep(delay - timeUpdate);
                     }
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    Log.error(ServerManager.class, e);
                 }
             }
         }, "Update dai hoi vo thuat").start();
@@ -301,7 +301,7 @@ public class ServerManager {
 
             process.waitFor();
         } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+            Log.error(ServerManager.class, e);
         }
         System.exit(0);
     }
@@ -315,11 +315,11 @@ public class ServerManager {
                     PlayerDAO.updateTimeLogout = updateTimeLogout;
                     PlayerDAO.updatePlayer(player, conn);
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    Log.error(ServerManager.class, e);
                 }
             }
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            Log.error(ServerManager.class, ex);
         }
     }
 

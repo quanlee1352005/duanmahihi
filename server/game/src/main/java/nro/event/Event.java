@@ -27,7 +27,7 @@ public abstract class Event {
 //                instance = (Event) Class.forName(event).newInstance();
 //                Log.success("Event " + event);
 //            } catch (ClassNotFoundException | InstantiationException | IllegalAccessException e) {
-//                e.printStackTrace();
+//                Log.error(Event.class, e);
 //            }
 //        }
     }

@@ -752,7 +752,7 @@ public class Controller {
                         break;
                 }
             } catch (IOException e) {
-                //e.printStackTrace();
+                //Log.error(Controller.class, e);
             }
         }
     }
@@ -897,7 +897,7 @@ public class Controller {
 //            try {
 //                Boss_Yanjiro dt = new Boss_Yanjiro(Util.createIdDuongTank((int) player.id), BossData.YANJIRO, player.zone, -1, -1, player.id);
 //            } catch (Exception ex) {
-//                ex.printStackTrace();
+//                Log.error(Controller.class, ex);
 //            }
 //        }
 //
@@ -906,7 +906,7 @@ public class Controller {
 //            try {
 //                Boss_MrPôPô dt = new Boss_MrPôPô(Util.createIdDuongTank((int) player.id), BossData.MR_POPO, player.zone, -1, -1, player.id);
 //            } catch (Exception ex) {
-//                ex.printStackTrace();
+//                Log.error(Controller.class, ex);
 //            }
 //        }
         //last time use skill

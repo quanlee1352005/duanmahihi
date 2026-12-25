@@ -5,6 +5,8 @@
  */
 package nro.attr;
 
+import nro.utils.Log;
+
 import nro.utils.Util;
 import java.util.ArrayList;
 import java.util.List;
@@ -57,7 +59,7 @@ public class AttributeManager {
                             at.update();
                         }
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        Log.error(AttributeManager.class, e);
                     }
                 }
             }

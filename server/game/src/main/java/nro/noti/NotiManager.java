@@ -1,5 +1,7 @@
 package nro.noti;
 
+import nro.utils.Log;
+
 import nro.consts.Cmd;
 import nro.jdbc.DBService;
 import nro.models.player.Player;
@@ -48,7 +50,7 @@ public class NotiManager {
             rs.close();
             ps.close();
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            Log.error(NotiManager.class, ex);
         }
     }
 
@@ -64,7 +66,7 @@ public class NotiManager {
             rs.close();
             ps.close();
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            Log.error(NotiManager.class, ex);
         }
     }
 
@@ -100,7 +102,7 @@ public class NotiManager {
             player.sendMessage(m);
             m.cleanup();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(NotiManager.class, ex);
         }
     }
 }

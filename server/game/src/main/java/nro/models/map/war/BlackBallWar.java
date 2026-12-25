@@ -146,7 +146,7 @@ public class BlackBallWar {
                 }
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.error(BlackBallWar.class, ex);
             Service.getInstance().sendThongBaoFromAdmin(player, "Đã xảy ra lỗi, vui lòng báo Admin!");
         }
     }

@@ -1,5 +1,7 @@
 package nro.models.map.DaiHoiVoThuat;
 
+import nro.utils.Log;
+
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Timer;
@@ -188,7 +190,7 @@ public class DaiHoiVoThuatService {
             pVS.getSession().sendMessage(m);
             m.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(DaiHoiVoThuatService.class, e);
         } finally {
             if (m != null) {
                 m.cleanup();
@@ -207,7 +209,7 @@ public class DaiHoiVoThuatService {
             p.getSession().sendMessage(m);
             m.cleanup();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(DaiHoiVoThuatService.class, e);
         } finally {
             if (m != null) {
                 m.cleanup();

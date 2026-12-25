@@ -5,6 +5,8 @@
  */
 package nro.login;
 
+import nro.utils.Log;
+
 import nro.server.io.Message;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -165,7 +167,7 @@ public class LoginSession {
             }
             dos.flush();
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.error(LoginSession.class, e);
         }
     }
 
@@ -210,7 +212,7 @@ public class LoginSession {
                     } catch (InterruptedException e) {
                     }
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    Log.error(LoginSession.class, e);
                 }
             }
         }
@@ -231,7 +233,7 @@ public class LoginSession {
                                 controller.process(message);
                             }
                         } catch (Exception e) {
-                            e.printStackTrace();
+                            Log.error(LoginSession.class, e);
                         }
                     } else {
                         break;
@@ -341,7 +343,7 @@ public class LoginSession {
             collectorThread = null;
             System.gc();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(LoginSession.class, e);
         }
     }
 }

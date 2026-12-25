@@ -1,5 +1,7 @@
 package nro.models.boss.boss_doanh_trai;
 
+import nro.utils.Log;
+
 import nro.models.boss.BossData;
 import nro.models.boss.BossFactory;
 import nro.services.func.ChangeMapService;
@@ -80,7 +82,7 @@ public class TrungUyTrang extends BossDoanhTrai {
                 goToPlayer(pl, false);
             }
         } catch (Exception ex) {
-            // ex.printStackTrace();
+            // Log.error(TrungUyTrang.class, ex);
         }
     }
 
@@ -108,7 +110,7 @@ public class TrungUyTrang extends BossDoanhTrai {
             int x = Util.nextInt(755, 1069);
             ChangeMapService.gI().changeMap(this, this.zone, x, this.zone.map.yPhysicInTop(x, 0));
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.error(TrungUyTrang.class, e);
         }
     }
 

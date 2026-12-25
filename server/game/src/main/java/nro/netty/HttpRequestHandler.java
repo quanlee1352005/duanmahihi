@@ -1,3 +1,4 @@
+import nro.utils.Log;
 //package nro.netty;
 //
 //import io.netty.buffer.Unpooled;
@@ -74,7 +75,7 @@
 //
 //    @Override
 //    public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
-//        cause.printStackTrace();
+//        Log.error(HttpRequestHandler.class, cause);
 //        ctx.close();
 //    }
 //

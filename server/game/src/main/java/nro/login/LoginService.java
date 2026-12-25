@@ -5,6 +5,8 @@
  */
 package nro.login;
 
+import nro.utils.Log;
+
 import nro.server.Client;
 import nro.server.io.Message;
 import nro.server.io.Session;
@@ -38,7 +40,7 @@ public class LoginService {
             sendMessage(ms);
             ms.cleanup();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(LoginService.class, ex);
         }
     }
 
@@ -51,7 +53,7 @@ public class LoginService {
             sendMessage(ms);
             ms.cleanup();
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(LoginService.class, ex);
         }
     }
 
@@ -77,7 +79,7 @@ public class LoginService {
             }
 
         } catch (IOException ex) {
-            ex.printStackTrace();
+            Log.error(LoginService.class, ex);
         }
     }
 

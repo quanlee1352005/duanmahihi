@@ -151,7 +151,7 @@ public class SantaCity extends Map {
                             leave(t);
                         });
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        Log.error(SantaCity.class, e);
                     }
 
                 }

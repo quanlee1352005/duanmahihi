@@ -1,5 +1,7 @@
 package nro.models.npc;
 
+import nro.utils.Log;
+
 import nro.consts.ConstNpc;
 import nro.consts.ConstTask;
 import nro.models.player.Player;
@@ -44,25 +46,25 @@ public class NpcManager {
                     try {
                         Thread.sleep(5000);
                     } catch (InterruptedException e) {
-                        e.printStackTrace();
+                        Log.error(NpcManager.class, e);
                     }
                     npc.npcChat("Chỉ còn 70 giờ nữa...");
                     try {
                         Thread.sleep(5000);
                     } catch (InterruptedException e) {
-                        e.printStackTrace();
+                        Log.error(NpcManager.class, e);
                     }
                     npc.npcChat("Toàn bộ sinh vật sống sẽ bị hủy diệt...");
                     try {
                         Thread.sleep(5000);
                     } catch (InterruptedException e) {
-                        e.printStackTrace();
+                        Log.error(NpcManager.class, e);
                     }
                     npc.npcChat("Thượng Đế nhờ tôi báo tin cho các cậu biết...");
                     try {
                         Thread.sleep(5000);
                     } catch (InterruptedException e) {
-                        e.printStackTrace();
+                        Log.error(NpcManager.class, e);
                     }
                     npc.npcChat("Hãy nhanh chóng lên đường giải cứu trái đất.");
                     break;

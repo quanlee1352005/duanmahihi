@@ -1,5 +1,7 @@
 package nro.models.map.mabu;
 
+import nro.utils.Log;
+
 import nro.consts.ConstNpc;
 import nro.models.boss.Boss;
 import nro.models.boss.BossFactory;
@@ -109,7 +111,7 @@ public class MabuWar {
                 }
 
             } catch (Exception ex) {
-                ex.printStackTrace();
+                Log.error(MabuWar.class, ex);
             }
         }
     }

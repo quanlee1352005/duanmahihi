@@ -44,7 +44,7 @@ public class ShopDAO {
                     ps.close();
                 }
             } catch (SQLException ex) {
-                ex.printStackTrace();
+                Log.error(ShopDAO.class, ex);
             }
         } catch (Exception e) {
             Log.error(ShopDAO.class, e);
