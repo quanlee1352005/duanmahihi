@@ -11,6 +11,7 @@ Dự án gồm game server Java, login server Java, database MySQL/MariaDB và c
 | `db/` | `ngocrong.sql`: schema và dữ liệu, 55 bảng (item, map, NPC, nhiệm vụ, shop, tài khoản) | [db/README.md](db/README.md) |
 | `client/` | Chỗ dành cho source Unity. Bản build `.rar` không commit | [client/README.md](client/README.md) |
 | `tools/playtest/` | Bot chơi thử nhiệm vụ, bot fuzz gói tin | [tools/playtest/README.md](tools/playtest/README.md) |
+| `tools/export_items.py` | Xuất dữ liệu đồ (item, type, option, shop) ra Excel để lọc và sửa chỉ số: `python tools/export_items.py`, ra `target/item-export/items.xlsx` | đầu file |
 | `docs/` | Danh sách lỗi, kết quả chạy thử, bảng item | [docs/README.md](docs/README.md) |
 | `pom.xml` | Build cả hai server bằng `mvn package` | |
 | `CONTRIBUTING.md`, `CONVENTIONS.md` | Quy trình nhánh/PR, quy ước code | |
