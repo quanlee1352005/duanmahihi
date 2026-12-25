@@ -16,7 +16,7 @@ public class AntiLogin {
     private static final byte MAX_WRONG = 5;
     private static final int TIME_ANTI = 900000;
 
-    private long lastTimeLogin;
+    private long lastTimeLogin = -1;
     private int timeCanLogin;
 
     public byte wrongLogin;

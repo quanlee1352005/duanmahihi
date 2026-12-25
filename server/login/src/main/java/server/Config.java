@@ -13,6 +13,7 @@ import java.util.function.BiConsumer;
 public class Config {
 
     private short listen;
+    private String bindHost;
     private String driver;
     private String username;
     private String password;
@@ -28,10 +29,14 @@ public class Config {
             FileInputStream input = new FileInputStream(new File(path));
             Properties props = new Properties();
             props.load(new InputStreamReader((InputStream) input, StandardCharsets.UTF_8));
+            // never print secrets to the console/log
             props.forEach((BiConsumer<? super Object, ? super Object>) ((BiConsumer<Object, Object>) (t,
-                    u) -> System.out.println(String.format("Config - %s: %s", t, u))));
+                    u) -> System.out.println(String.format("Config - %s: %s", t,
+                            String.valueOf(t).toLowerCase().contains("password") ? "***" : u))));
             // -Dserver.port=... wins over server.ini, e.g. for tests when 3105 is taken
             this.listen = Short.parseShort(System.getProperty("server.port", props.getProperty("server.port")).trim());
+            // only the game server on this machine needs the login server: loopback by default
+            this.bindHost = System.getProperty("server.host", props.getProperty("server.host", "127.0.0.1")).trim();
             this.driver = props.getProperty("db.driver");
             this.username = props.getProperty("db.user");
             this.password = props.getProperty("db.password");
@@ -53,6 +58,10 @@ public class Config {
 
     public short getListen() {
         return this.listen;
+    }
+
+    public String getBindHost() {
+        return this.bindHost;
     }
 
     public String getDriver() {

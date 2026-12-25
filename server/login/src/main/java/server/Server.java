@@ -27,8 +27,9 @@ public class Server {
         DbManager.getInstance().start();
         this.running = true;
         try {
-            this.listen = new ServerSocket(this.config.getListen());
-            System.out.println("listening port: " + this.config.getListen());
+            this.listen = new ServerSocket(this.config.getListen(), 50,
+                    java.net.InetAddress.getByName(this.config.getBindHost()));
+            System.out.println("listening " + this.config.getBindHost() + ":" + this.config.getListen());
             int i = 0;
             while (this.running) {
                 Session session = new Session(this.listen.accept(), i++);

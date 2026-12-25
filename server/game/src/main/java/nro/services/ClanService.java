@@ -97,7 +97,8 @@ public class ClanService {
     }
 
     public static boolean isNullClan(int clanid) {
-        return Manager.CLANS.get(clanid) == null;
+        // index check: getClanById searches up to getNumClan(), one past the last clan
+        return clanid < 0 || clanid >= Manager.CLANS.size() || Manager.CLANS.get(clanid) == null;
     }
 
     public List<Clan> getClans(String name) {
@@ -324,7 +325,8 @@ public class ClanService {
                 ChangeMapService.gI().changeMapInYard(player, 46, -1, -1);
             }
         } catch (Exception ex) {
-            Service.getInstance().sendThongBao(player, ex.getMessage());
+            Log.error(ClanService.class, ex);
+            Service.getInstance().sendThongBao(player, "Không thể thực hiện"); // no internal error text to the client
         }
     }
 
@@ -476,7 +478,8 @@ public class ClanService {
                 Service.getInstance().sendThongBao(player, "Không thể thực hiện");
             }
         } catch (Exception ex) {
-            Service.getInstance().sendThongBao(player, ex.getMessage());
+            Log.error(ClanService.class, ex);
+            Service.getInstance().sendThongBao(player, "Không thể thực hiện"); // no internal error text to the client
         }
     }
 
@@ -592,11 +595,13 @@ public class ClanService {
                     player.sendMessage(msg);
                     msg.cleanup();
                 } catch (Exception e) {
-                    Service.getInstance().sendThongBao(player, e.getMessage());
+                    Log.error(ClanService.class, e);
+            Service.getInstance().sendThongBao(player, "Không thể thực hiện"); // no internal error text to the client
                 }
             }
         } catch (Exception ex) {
-            Service.getInstance().sendThongBao(player, ex.getMessage());
+            Log.error(ClanService.class, ex);
+            Service.getInstance().sendThongBao(player, "Không thể thực hiện"); // no internal error text to the client
 
         }
     }

@@ -27,7 +27,8 @@ import static nro.server.Manager.KEY_SERVER;
 
 public class Session {
 
-    private static final Map<String, AntiLogin> ANTILOGIN = new HashMap<>();
+    // shortcut: one entry per IP is never evicted; fine for a private server, add expiry if it goes public
+    private static final Map<String, AntiLogin> ANTILOGIN = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static final int TIME_WAIT_READ_MESSAGE = 180000;
 
@@ -311,6 +312,16 @@ public class Session {
                     player.dispose();
                 }
             }
+        }
+    }
+
+    /** login server answer: success clears the IP's wrong count, a wrong password adds one */
+    public void countLogin(boolean ok) {
+        AntiLogin al = ANTILOGIN.computeIfAbsent(this.ipAddress, k -> new AntiLogin());
+        if (ok) {
+            al.reset();
+        } else {
+            al.wrong();
         }
     }
 

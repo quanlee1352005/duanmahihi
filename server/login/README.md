@@ -10,6 +10,6 @@ Phải chạy login server **trước** game server.
 | `src/main/java/io/` | Socket và xử lý lệnh từ game server (`Controller`, `Session`, `Message`, `Cmd`) |
 | `src/main/java/model/` | `User`, `UserManager`: tra tài khoản trong DB |
 | `src/main/java/db/` | `DbManager`: pool kết nối Hikari |
-| `server.ini` | Cổng (`server.port`, ghi đè khi chạy bằng `-Dserver.port=3106`), kết nối DB (`db.*`), `admin.mode` |
+| `server.ini` | Cổng (`server.port`, ghi đè khi chạy bằng `-Dserver.port=3106`), địa chỉ nghe (`server.host`, mặc định `127.0.0.1`; login server không có xác thực riêng nên đừng mở ra ngoài), kết nối DB (`db.*`), `admin.mode` |
 | `pom.xml` | Build ra `target/login-server.jar` |
 | `run.bat` | Chạy jar đã build |
