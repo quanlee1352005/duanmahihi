@@ -8,6 +8,7 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
 
 ### Tính năng
 
+- `tools/export_items.py`: xuất `item_template`, type, `item_option_template` và shop ra một file Excel (lọc được, cố định dòng tiêu đề), kèm cột item có icon ở zoom nào và bán ở NPC/tab nào. Chỉ đọc DB (`feat/item-export`).
 - Hook cho LiveOps dashboard (`nro.liveops`), **tắt mặc định**, chỉ bật khi điền các key `liveops.*` trong `server.properties`:
   - telemetry gửi theo lô về dashboard: đăng nhập/đăng xuất, giao dịch, biến động vàng/ngọc/hồng ngọc (so mỗi 10 giây), vòng quay may mắn (đã trả gì, nhận gì), nhặt đồ rơi và vứt đồ, lỗi server (mọi log ERROR của log4j và exception không ai bắt, gom theo loại, mỗi loại tối đa 1 lần mỗi 10 giây), heartbeat;
   - Admin API chỉ nghe `127.0.0.1`, ký HMAC, chống gửi lặp theo `request_id`: khóa/mở tài khoản (kick nếu đang online), danh sách online, phát quà vào hành trang người đang online, đặt tỉ lệ EXP, thông báo toàn server;
