@@ -101,11 +101,16 @@ public class Service {
     // }
 
     public void loginFailed(int clientID, String text) {
+        loginFailed(clientID, text, 1);
+    }
+
+    /** status 1 = refused, 2 = wrong username/password (counted by the game server's AntiLogin) */
+    public void loginFailed(int clientID, String text, int status) {
         try {
             Message ms = new Message(1);
             DataOutputStream ds = ms.writer();
             ds.writeInt(clientID);
-            ds.writeByte(1);
+            ds.writeByte(status);
             ds.writeUTF(text);
             ds.flush();
             this.sendMessage(ms);

@@ -175,6 +175,21 @@ if [ "$new_errors" -eq 0 ]; then pass "no new server errors"; else
   python tools/playtest/attribute_errors.py "$err_log" "$err0" "$out"/*.log > "$out/new-errors.txt"
 fi
 
+# --- security ----------------------------------------------------------------------
+# login server has no auth of its own: it must only be reachable from this machine
+if (ss -ltn 2>/dev/null || netstat -an) | grep -qE "(0\.0\.0\.0|\*|\[::\]):$LOGIN_PORT[[:space:]]"; then
+  fail "login server listens on all interfaces (port $LOGIN_PORT)"
+else pass "login server bound to loopback only"; fi
+grep -qiE 'password: [^*[:space:]]' "$out/login.out" && fail "login server printed a password (see $out/login.out)" || pass "no password in login server output"
+# brute force: 5 wrong passwords, then the right one must still be refused (AntiLogin).
+# Last test on purpose: it blocks 127.0.0.1 for 15 minutes until the server restarts.
+for i in 1 2 3 4 5; do
+  "$JAVA" -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 tools/playtest/PlayBot.java "$user" "wrong$i" "$char" 0 tools/playtest/maps.tsv "$out/brute-$i.log" > /dev/null 2>&1
+done
+"$JAVA" -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 tools/playtest/PlayBot.java "$user" "$pass" "$char" 0 tools/playtest/maps.tsv "$out/brute-ok.log" > /dev/null 2>&1
+if grep -q "Không vào được game" "$out/brute-ok.log" && grep -qi "quá nhiều lần" "$out/brute-ok.log"; then pass "brute force: blocked after 5 wrong passwords"
+else fail "brute force: right password accepted after 5 wrong ones (see $out/brute-ok.log)"; fi
+
 echo "---"
 echo "fails=$fails warns=$warns, logs in $out"
 exit $(( fails > 0 ))

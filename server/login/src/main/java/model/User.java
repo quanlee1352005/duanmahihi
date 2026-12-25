@@ -102,7 +102,7 @@ public class User {
                 boolean bl = true;
                 return bl;
             }
-            this.session.getService().loginFailed(this.clientID, "Thông tin tài khoản hoặc mật khẩu không chính xác");
+            this.session.getService().loginFailed(this.clientID, "Thông tin tài khoản hoặc mật khẩu không chính xác", 2);
             return false;
         } catch (Exception e) {
             e.printStackTrace();

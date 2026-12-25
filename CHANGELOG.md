@@ -20,12 +20,20 @@ Khi merge một PR vào `develop`: thêm một dòng vào mục **Chưa phát h�
 
 ### Sửa lỗi
 
+- Bảo mật (`fix/security-hardening`):
+  - **B25**: login server không có xác thực nhưng nghe mọi địa chỉ, nên ai kết nối được cổng 3105 cũng thử được mật khẩu không giới hạn, đọc được mã bảo vệ và cờ admin, và kick người chơi. Giờ mặc định chỉ nghe `127.0.0.1` (key `server.host` trong `server.ini`, ghi đè bằng `-Dserver.host`).
+  - **B26**: AntiLogin không bao giờ đếm lần sai, vì chỉ hàm `GodGK.login` (không còn ai gọi) tăng bộ đếm. Login server giờ trả status `2` khi sai mật khẩu, game server đếm theo IP: sai 5 lần thì khóa 15 phút.
+  - **B27**: login server in cả `db.password` ra log khi đọc `server.ini`. Giờ in `***`.
+  - **B28**: `ClanService` gửi nguyên văn lỗi nội bộ (`ex.getMessage()`) về client. Giờ ghi log, client chỉ thấy "Không thể thực hiện".
+  - Bỏ IP máy chủ cũ khỏi comment trong `server.properties`.
+  - **B29**: `ClanService.getClanById` tìm nhị phân tới vị trí `CLANS.size()`, nên `IndexOutOfBoundsException` khi không có bang hoặc tìm id lớn hơn mọi bang. Lỗi có từ trước, lộ ra khi B28 bắt đầu ghi log.
 - **B23**: các `getConnectionFor...()` trả về connection dùng chung, nhưng hàng chục chỗ bọc nó trong try-with-resources nên đóng luôn connection mà luồng khác đang dùng. Giờ các hàm này trả về proxy bỏ qua `close()`, connection thật được mở lại khi hỏng. Gộp 9 hàm trùng lặp thành `DBService.shared(slot)` (`fix/shared-connection-close`).
 - `Zone.humanoids`: `remove` không khóa trong khi `add` có khóa, nên khi mini pet theo chủ đổi map thì `ArrayIndexOutOfBoundsException` trong `Zone.removePlayer`. Đổi sang `CopyOnWriteArrayList`, xử lý luôn các vòng lặp không khóa. Crawl ở map 7 tìm ra lỗi này (`fix/zone-humanoids-race`).
 - NPC map 153 "Map Bang Hội": mở NPC khi không có bang thì NPE. Trưởng bang mỗi lần mở menu là bang tự lên 1 cấp, vì chuỗi hiển thị dùng `clan.level++`. Crawl tìm ra lỗi này (`fix/clan-npc-menu`).
 
 ### Test
 
+- `run-tests.sh` thêm bước bảo mật: login server chỉ nghe loopback, log không chứa mật khẩu, sai mật khẩu 5 lần thì mật khẩu đúng cũng bị chặn (`fix/security-hardening`).
 - `run-tests.sh`: `new-errors.txt` chỉ in lỗi mới, kèm hành động của bot ngay trước lỗi.
 - `run-tests.sh` thêm bước kiểm tra tiến độ nhiệm vụ được lưu vào DB khi thoát, và chế độ `DEEP=1`: crawl mọi map và menu NPC (nhân vật thường + admin), các ca đăng nhập lỗi, nhiều bot chơi cùng lúc. Lỗi server được gắn với hành động bot gây ra (`attribute_errors.py`) (`test/deep-local`).
 

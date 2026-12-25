@@ -162,9 +162,12 @@ public class LoginController {
                         Resources.getInstance().sendBGVersion(session);
                         session.timeWait = 0;
                         session.loginSuccess = true;
+                        session.countLogin(true);
                         DataGame.sendVersionGame(session);
                     } else {
-
+                        if (status == 2) {
+                            session.countLogin(false);
+                        }
                         String text = ms.reader().readUTF();
                         Service.getInstance().sendThongBaoOK(session, text);
                     }
