@@ -1125,6 +1125,7 @@ CREATE TABLE `gift_codes` (
   `items` longtext DEFAULT NULL,
   `status` tinyint(4) NOT NULL COMMENT '0: Inactive, 1: Active, 2: Expired',
   `active` int(11) NOT NULL DEFAULT 0 COMMENT '0: Kh?´ng y?ªu cáº§u k?­ch hoáº¡t , 1 : y?ªu cáº§u k?­ch hoáº¡t',
+  `max_uses` int(11) DEFAULT NULL COMMENT 'NULL: không giới hạn tổng lượt dùng',
   `expires_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
