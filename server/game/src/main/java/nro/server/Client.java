@@ -121,6 +121,7 @@ public class Client implements Runnable {
                 NamekBallWar.gI().dropBall(player);
             }
             player.beforeDispose = true;
+            nro.liveops.Telemetry.gI().onLogout(player);
             player.mapIdBeforeLogout = player.zone.map.mapId;
             MapService.gI().exitMap(player);
             TransactionService.gI().cancelTrade(player);

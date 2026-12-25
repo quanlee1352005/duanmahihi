@@ -6,6 +6,7 @@
 package nro.services.func.lr;
 
 import nro.consts.Cmd;
+import nro.liveops.Telemetry;
 import nro.models.item.Item;
 import nro.models.player.Player;
 import nro.server.io.Message;
@@ -55,6 +56,8 @@ public abstract class AbsLuckyRound {
             }
             List<Item> list = reward(player, quantity);
             result(player, list);
+            Telemetry.gI().onGacha(player, getClass().getSimpleName(), quantity, numTicket,
+                    this instanceof LuckyRoundGem ? "gem" : "gold", price, list);
         }
     }
 
